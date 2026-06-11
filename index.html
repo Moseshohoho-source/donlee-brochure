@@ -36,16 +36,22 @@ body {
 }
 
 /* === Slides Container === */
-.slides { height: 100vh; overflow-y: scroll; scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.slides { height: auto; overflow-y: auto; }
 .slides::-webkit-scrollbar { width: 6px; }
 .slides::-webkit-scrollbar-track { background: var(--bg); }
 .slides::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
 
+/* Slide 1-5: normal scrolling (content can exceed 100vh) */
 .slide {
-  min-height: 100vh; scroll-snap-align: start;
+  min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
   padding: var(--slide-py) var(--slide-px);
   position: relative; overflow: hidden;
+}
+
+/* Slide 6+: full-page flip (JS controlled) */
+.slide.flip-page {
+  height: 100vh; min-height: 100vh; overflow: hidden;
 }
 
 /* === Background Elements === */
@@ -239,27 +245,19 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .contact-page { text-align: center; }
 .contact-page h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 8px; }
 .contact-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 32px);
+  display: grid; grid-template-columns: minmax(280px, 560px); justify-content: center;
+  gap: clamp(16px, 2.5vw, 32px);
   margin-top: clamp(24px, 4vh, 48px); text-align: left; max-width: 1100px;
   margin-left: auto; margin-right: auto;
 }
 .contact-card {
   background: var(--bg-card); border: 1px solid var(--border-subtle);
-  border-radius: var(--radius); overflow: hidden;
+  border-radius: var(--radius);
   padding: clamp(16px, 2vw, 28px);
 }
 .contact-card h3 {
   font-size: clamp(0.85rem, 1.1vw, 1rem); color: var(--accent);
   margin-bottom: clamp(12px, 1.5vh, 16px); font-weight: 600;
-}
-.contact-card.map-card { padding: 0; }
-.contact-card.map-card h3 {
-  padding: clamp(12px, 1.5vw, 20px) clamp(16px, 2vw, 28px) 0;
-  margin-bottom: 0;
-}
-.contact-map-iframe {
-  width: 100%; height: clamp(260px, 38vh, 380px); border: 0;
-  display: block;
 }
 .contact-info-grid {
   display: grid; gap: clamp(10px, 1.5vh, 16px);
@@ -273,7 +271,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   min-width: clamp(20px, 2vw, 28px); margin-top: 1px;
 }
 .form-placeholder {
-  margin-top: clamp(20px, 3vh, 32px); max-width: 1100px;
+  margin-top: clamp(20px, 3vh, 32px); max-width: 600px;
   margin-left: auto; margin-right: auto; text-align: left;
 }
 .form-placeholder .contact-card {
@@ -283,10 +281,6 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 }
 .form-placeholder .contact-card p {
   font-size: clamp(0.8rem, 1vw, 0.95rem); color: var(--text-dim);
-}
-@media (max-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-map-iframe { height: 220px; }
 }
 
 /* === Navigation Dots === */
@@ -466,7 +460,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
      ================================================================ -->
 
 <!-- SLIDE 7: PE Coated Electronic Film -->
-<section class="slide" data-slide="5">
+<section class="slide flip-page" data-slide="5">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 01/22</p>
@@ -484,7 +478,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 8: PE Embossed Film -->
-<section class="slide" data-slide="6">
+<section class="slide flip-page" data-slide="6">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 02/22</p>
@@ -502,7 +496,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 9: PE Anti-Static Coated Film -->
-<section class="slide" data-slide="7">
+<section class="slide flip-page" data-slide="7">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 03/22</p>
@@ -520,7 +514,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 10: Premium Appliance Panel Film -->
-<section class="slide" data-slide="8">
+<section class="slide flip-page" data-slide="8">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 04/22</p>
@@ -538,7 +532,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 11: PE Water-Based Adhesive Film -->
-<section class="slide" data-slide="9">
+<section class="slide flip-page" data-slide="9">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 05/22</p>
@@ -556,7 +550,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 12: PP Protective Film -->
-<section class="slide" data-slide="10">
+<section class="slide flip-page" data-slide="10">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 06/22</p>
@@ -574,7 +568,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 13: Clear Low-Tack Self-Adhesive Film -->
-<section class="slide" data-slide="11">
+<section class="slide flip-page" data-slide="11">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 07/22</p>
@@ -592,7 +586,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 14: Clear Medium-High Tack Self-Adhesive Film -->
-<section class="slide" data-slide="12">
+<section class="slide flip-page" data-slide="12">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 08/22</p>
@@ -610,7 +604,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 15: Matte Low-Tack Self-Adhesive Film -->
-<section class="slide" data-slide="13">
+<section class="slide flip-page" data-slide="13">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 09/22</p>
@@ -628,7 +622,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 16: Matte Medium-Tack Self-Adhesive Film -->
-<section class="slide" data-slide="14">
+<section class="slide flip-page" data-slide="14">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 10/22</p>
@@ -646,7 +640,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 17: Matte High-Tack Self-Adhesive Film -->
-<section class="slide" data-slide="15">
+<section class="slide flip-page" data-slide="15">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 11/22</p>
@@ -664,7 +658,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 18: PET Acrylic Protective Film -->
-<section class="slide" data-slide="16">
+<section class="slide flip-page" data-slide="16">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 12/22</p>
@@ -682,7 +676,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 19: PET Silicone Protective Film -->
-<section class="slide" data-slide="17">
+<section class="slide flip-page" data-slide="17">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 13/22</p>
@@ -700,7 +694,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 20: PET Polyurethane (PU) Protective Film -->
-<section class="slide" data-slide="18">
+<section class="slide flip-page" data-slide="18">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 14/22</p>
@@ -718,7 +712,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 21: Double-Sided Tape -->
-<section class="slide" data-slide="19">
+<section class="slide flip-page" data-slide="19">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 15/22</p>
@@ -736,7 +730,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 22: Light-Shielding Tape -->
-<section class="slide" data-slide="20">
+<section class="slide flip-page" data-slide="20">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 16/22</p>
@@ -754,7 +748,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 23: Shatterproof Film -->
-<section class="slide" data-slide="21">
+<section class="slide flip-page" data-slide="21">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 17/22</p>
@@ -772,7 +766,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 24: Termination Tape -->
-<section class="slide" data-slide="22">
+<section class="slide flip-page" data-slide="22">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 18/22</p>
@@ -790,7 +784,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 25: Laser-Engraved Tape -->
-<section class="slide" data-slide="23">
+<section class="slide flip-page" data-slide="23">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 19/22</p>
@@ -808,7 +802,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 26: Inkjet-Printed Tape -->
-<section class="slide" data-slide="24">
+<section class="slide flip-page" data-slide="24">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 20/22</p>
@@ -826,7 +820,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 27: Heat Shrink Tubing -->
-<section class="slide" data-slide="25">
+<section class="slide flip-page" data-slide="25">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 21/22</p>
@@ -844,7 +838,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </section>
 
 <!-- SLIDE 28: Power Battery Tape -->
-<section class="slide" data-slide="26">
+<section class="slide flip-page" data-slide="26">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 22/22</p>
@@ -864,29 +858,15 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 <!-- ================================================================
      SLIDE 28: CONTACT
      ================================================================ -->
-<section class="slide contact-page" data-slide="27">
+<section class="slide contact-page flip-page" data-slide="27">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <div class="logo-badge reveal" style="padding:clamp(10px,1.5vh,18px) clamp(20px,2vw,32px);"><img src="assets/cover-logo.png" alt="DONLEE" class="cover-logo" style="height:clamp(40px,6vh,64px);"></div>
     <h1 class="reveal">Liên Hệ Với Chúng Tôi</h1>
     <p class="reveal" style="font-size:clamp(1rem,1.8vw,1.4rem);">Công ty Cổ phần Công nghệ Vật liệu Mới Donlee Quảng Đông</p>
 
-    <!-- Map + Info Grid -->
+    <!-- Contact Info Card (centered) -->
     <div class="contact-grid reveal">
-      <!-- Map Card -->
-      <div class="contact-card map-card">
-        <h3>Vị Trí Của Chúng Tôi</h3>
-        <iframe class="contact-map-iframe"
-          src="assets/map.html"
-          allowfullscreen loading="lazy"
-          title="DONLEE Location Map">
-        </iframe>
-        <p style="padding:clamp(10px,1.5vh,16px) clamp(16px,2vw,28px); font-size:clamp(0.75rem,0.9vw,0.85rem); color:var(--text-dim);">
-          Số 24 Đường Thuận Sáng, Thị trấn Hạnh Đàm, Quận Thuận Đức, Thành phố Phật Sơn, Tỉnh Quảng Đông, Trung Quốc 528325
-        </p>
-      </div>
-
-      <!-- Contact Info Card -->
       <div class="contact-card">
         <h3>Liên Lạc</h3>
         <div class="contact-info-grid">
@@ -1003,11 +983,11 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   });
 
   // ================================================================
-  // WHEEL / TOUCHPAD CONTROL — 每次只滚一页，防止惯性连跳
+  // HYBRID SCROLL: Slides 1-5 normal scroll, Slides 6+ full-page flip
   // ================================================================
-  let currentSlideIndex = 0;
+  const FLIP_START = 5; // data-slide >= 5 才启用整页翻
   let isScrolling = false;
-  const COOLDOWN = 700; // ms，两次翻页的最短间隔
+  const COOLDOWN = 700;
 
   function getActiveIndex() {
     const containerRect = container.getBoundingClientRect();
@@ -1023,38 +1003,35 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   function goToSlide(index) {
     const target = Math.max(0, Math.min(index, total - 1));
     slides[target].scrollIntoView({ behavior: 'smooth' });
-    currentSlideIndex = target;
   }
 
-  // 累积 deltaY，避免把触控板的多次小事件当多次翻页
   let wheelAccum = 0;
-  const WHEEL_THRESHOLD = 60; // 累积超过此值才触发翻页
+  const WHEEL_THRESHOLD = 60;
 
   container.addEventListener('wheel', function(e) {
-    // 如果滚动发生在相册缩略图横向滚动区，放行
     if (e.target.closest('.gallery-thumbs')) return;
 
-    e.preventDefault();
+    const activeIdx = getActiveIndex();
 
+    // Slide 1-5: 浏览器自然滚动，不拦截
+    if (activeIdx < FLIP_START) return;
+
+    // Slide 6+: 整页翻，每次只翻一页
+    e.preventDefault();
     if (isScrolling) return;
 
     wheelAccum += e.deltaY;
-
     if (Math.abs(wheelAccum) < WHEEL_THRESHOLD) return;
 
     const direction = wheelAccum > 0 ? 1 : -1;
     wheelAccum = 0;
     isScrolling = true;
+    goToSlide(activeIdx + direction);
 
-    currentSlideIndex = getActiveIndex();
-    goToSlide(currentSlideIndex + direction);
-
-    setTimeout(() => {
-      isScrolling = false;
-    }, COOLDOWN);
+    setTimeout(() => { isScrolling = false; }, COOLDOWN);
   }, { passive: false });
 
-  // 触屏支持：防止手指快速连刷
+  // 触屏：仅在翻页区域拦截
   let touchStartY = 0;
   let touchLocked = false;
 
@@ -1063,12 +1040,13 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   }, { passive: true });
 
   container.addEventListener('touchend', function(e) {
+    const activeIdx = getActiveIndex();
+    if (activeIdx < FLIP_START) return; // 前5页自由滑动
     if (touchLocked) return;
     const diff = touchStartY - e.changedTouches[0].clientY;
-    if (Math.abs(diff) < 40) return; // 短划忽略
+    if (Math.abs(diff) < 40) return;
     touchLocked = true;
-    currentSlideIndex = getActiveIndex();
-    goToSlide(currentSlideIndex + (diff > 0 ? 1 : -1));
+    goToSlide(activeIdx + (diff > 0 ? 1 : -1));
     setTimeout(() => { touchLocked = false; }, COOLDOWN);
   }, { passive: true });
 
