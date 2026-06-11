@@ -22,7 +22,7 @@
   --radius: clamp(8px, 1vw, 12px);
   --content-gap: clamp(12px, 2vh, 24px);
   --slide-px: clamp(40px, 8vw, 120px);
-  --slide-py: clamp(32px, 6vh, 80px);
+  --slide-py: clamp(20px, 3vh, 48px);
 }
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { font-size: clamp(14px, 1.2vw, 18px); scroll-behavior: smooth; }
@@ -279,16 +279,6 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   font-size: clamp(0.8rem, 1vw, 0.95rem); color: var(--text-dim);
 }
 
-/* === Navigation Dots === */
-.nav-dots {
-  position: fixed; right: clamp(12px, 2vw, 24px); top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 6px; z-index: 100;
-}
-.nav-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim);
-  cursor: pointer; transition: all 0.3s; opacity: 0.4;
-}
-.nav-dot:hover, .nav-dot.active { opacity: 1; background: var(--accent); }
 
 /* === Animations === */
 @keyframes fadeUp {
@@ -312,8 +302,6 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </style>
 </head>
 <body>
-
-<div class="nav-dots" id="navDots"></div>
 
 <div class="slides" id="slidesContainer">
 
@@ -898,44 +886,8 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </div><!-- /slides -->
 
 <script>
-// === Scroll-based slide tracking and nav dots ===
-(function() {
   const container = document.getElementById('slidesContainer');
-  const navDots = document.getElementById('navDots');
   const slides = container.querySelectorAll('.slide');
-  const total = slides.length;
-
-  // Create nav dots
-  for (let i = 0; i < total; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'nav-dot';
-    dot.title = 'Slide ' + (i + 1);
-    dot.addEventListener('click', () => {
-      slides[i].scrollIntoView({ behavior: 'smooth' });
-    });
-    navDots.appendChild(dot);
-  }
-
-  const dots = navDots.querySelectorAll('.nav-dot');
-
-  // Track active slide
-  function updateActive() {
-    const containerRect = container.getBoundingClientRect();
-    const midpoint = containerRect.top + containerRect.height * 0.4;
-    let activeIndex = 0;
-
-    slides.forEach((slide, i) => {
-      const rect = slide.getBoundingClientRect();
-      if (rect.top <= midpoint) activeIndex = i;
-    });
-
-    dots.forEach((d, i) => {
-      d.classList.toggle('active', i === activeIndex);
-    });
-  }
-
-  container.addEventListener('scroll', updateActive, { passive: true });
-  updateActive();
 
   // Reveal on scroll into view
   const observer = new IntersectionObserver((entries) => {
@@ -979,8 +931,6 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   });
 
   // 普通滚动 — 浏览器原生控制
-
-})();
 </script>
 
 </body>
