@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DONLEE Location</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  #map { width: 100%; height: 100%; }
+  .anchorBL { display: none !important; } /* 隐藏百度地图 logo 版权角标 */
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+// Baidu Maps JS API GL
+window.BMapGL_loadScriptTime = (new Date).getTime();
+</script>
+<script src="https://api.map.baidu.com/api?v=1.0&type=webgl&ak=KAmnHFok5lwRc6hbIaqCKLATOhJAIPED&callback=initMap"></script>
+<script>
+function initMap() {
+  var map = new BMapGL.Map('map');
+
+  // 用 LocalSearch 搜索公司，精准定位
+  var myGeo = new BMapGL.Geocoder();
+  myGeo.getPoint(
+    '佛山市顺德区杏坛镇顺创路24号',
+    function(point) {
+      if (point) {
+        map.centerAndZoom(point, 17);
+        addMarker(map, point);
+      } else {
+        // fallback: 搜索公司名
+        fallbackSearch(map);
+      }
+    },
+    '佛山市'
+  );
+
+  map.enableScrollWheelZoom(true);
+  map.addControl(new BMapGL.ZoomControl());
+  map.addControl(new BMapGL.NavigationControl({ type: BMAP_NAVIGATION_CONTROL_SMALL }));
+
+  // 莫兰迪风格地图样式
+  map.setMapStyleV2({
+    styleId: 'light'
+  });
+}
+
+function addMarker(map, point) {
+  // 自定义标记图标（莫兰迪绿）
+  var icon = new BMapGL.Icon(
+    'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="0 0 36 44">' +
+      '<path d="M18 0C8.06 0 0 8.06 0 18c0 13.5 18 26 18 26S36 31.5 36 18C36 8.06 27.94 0 18 0z" fill="#7d9385"/>' +
+      '<circle cx="18" cy="18" r="7" fill="white"/>' +
+      '</svg>'
+    ),
+    new BMapGL.Size(36, 44),
+    { anchor: new BMapGL.Size(18, 44) }
+  );
+
+  var marker = new BMapGL.Marker(point, { icon: icon });
+  map.addOverlay(marker);
+
+  // 信息窗口
+  var infoWindow = new BMapGL.InfoWindow(
+    '<div style="font-family:sans-serif;padding:4px 2px;min-width:200px;">' +
+    '<strong style="color:#3d3842;font-size:13px;">广东东立新材料科技股份有限公司</strong><br>' +
+    '<span style="color:#6e6875;font-size:11px;line-height:1.8;">顺德区杏坛镇顺创路24号<br>DONLEE New Materials</span>' +
+    '</div>',
+    { width: 220, title: '' }
+  );
+
+  marker.addEventListener('click', function() {
+    map.openInfoWindow(infoWindow, point);
+  });
+
+  // 默认打开信息窗
+  setTimeout(function() {
+    map.openInfoWindow(infoWindow, point);
+  }, 600);
+}
+
+function fallbackSearch(map) {
+  var local = new BMapGL.LocalSearch(map, {
+    renderOptions: { map: map, autoViewport: true, selectFirstResult: true },
+    onSearchComplete: function(results) {
+      if (local.getStatus() === BMAP_STATUS_SUCCESS) {
+        var poi = results.getPoi(0);
+        if (poi) addMarker(map, poi.point);
+      }
+    }
+  });
+  local.search('广东东立新材料科技股份有限公司');
+}
+</script>
+</body>
+</html>
