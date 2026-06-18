@@ -44,7 +44,7 @@ body {
 /* Slide 1-5: normal scrolling (content can exceed 100vh) */
 .slide {
   min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center;
+  màn hình: flex; flex-direction: column; justify-content: center;
   padding: var(--slide-py) var(--slide-px);
   position: relative; overflow: hidden;
 }
@@ -53,8 +53,8 @@ body {
 /* === Background Elements === */
 .bg-grid {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.25;
-  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-image: linear-gradient(var(--border-subtle) 1px, trong suốt 1px),
+                    linear-gradient(90deg, var(--border-subtle) 1px, trong suốt 1px);
   background-size: 60px 60px;
 }
 .bg-glow {
@@ -86,12 +86,12 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
 /* === Layout Components === */
 .split-layout {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 80px);
+  màn hình: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 80px);
   align-items: center;
 }
 .split-left { }
 .split-right {
-  display: flex; align-items: center; justify-content: center;
+  màn hình: flex; align-items: center; justify-content: center;
 }
 .split-right img {
   width: 100%; max-width: 520px; height: auto; border-radius: var(--radius);
@@ -100,7 +100,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 }
 
 /* === Feature Tags === */
-.feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--content-gap); }
+.feature-tags { màn hình: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--content-gap); }
 .feature-tag {
   padding: clamp(4px, 0.5vh, 8px) clamp(10px, 1.5vw, 16px);
   border-radius: 100px; font-size: clamp(0.65rem, 0.9vw, 0.75rem);
@@ -110,7 +110,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
 /* === Cards Grid === */
 .card-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  màn hình: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: clamp(16px, 2vw, 24px);
 }
 .card {
@@ -122,7 +122,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
 /* === Timeline === */
 .timeline {
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  màn hình: grid; grid-template-columns: repeat(6, 1fr);
   gap: clamp(8px, 1vw, 16px);
 }
 .timeline-item {
@@ -144,7 +144,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .cover-logo { height: clamp(36px, 5vh, 56px); margin-bottom: clamp(16px, 3vh, 32px); }
 
 /* === TOC === */
-.toc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 2vw, 20px); margin-top: clamp(24px, 4vh, 48px); }
+.toc-grid { màn hình: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 2vw, 20px); margin-top: clamp(24px, 4vh, 48px); }
 .toc-item {
   background: var(--bg-card); border: 1px solid var(--border-subtle);
   border-radius: var(--radius); padding: clamp(20px, 3vw, 32px);
@@ -157,7 +157,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
 /* === QC Gallery === */
 .gallery-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1vw, 12px);
+  màn hình: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1vw, 12px);
 }
 .gallery-item {
   aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden;
@@ -167,7 +167,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
 /* === Gallery Carousel === */
 .gallery-carousel {
-  display: flex; flex-direction: column; gap: clamp(8px, 1.2vh, 16px);
+  màn hình: flex; flex-direction: column; gap: clamp(8px, 1.2vh, 16px);
 }
 .gallery-main {
   position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius);
@@ -181,7 +181,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .gallery-main-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);
-  background: rgba(255,255,255,0.75); color: var(--text); cursor: pointer; display: flex;
+  background: rgba(255,255,255,0.75); color: var(--text); cursor: pointer; màn hình: flex;
   align-items: center; justify-content: center; font-size: 18px;
   transition: all 0.3s; opacity: 0; z-index: 2;
 }
@@ -190,14 +190,14 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .gallery-main-nav.prev { left: 12px; }
 .gallery-main-nav.next { right: 12px; }
 .gallery-thumbs {
-  display: flex; gap: clamp(6px, 0.8vw, 10px); overflow-x: auto;
+  màn hình: flex; gap: clamp(6px, 0.8vw, 10px); overflow-x: auto;
   padding-bottom: 4px; scrollbar-width: thin;
 }
 .gallery-thumbs::-webkit-scrollbar { height: 4px; }
 .gallery-thumbs::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 2px; }
 .gallery-thumb {
-  flex-shrink: 0; width: clamp(72px, 7vw, 100px); aspect-ratio: 4/3;
-  border-radius: 6px; overflow: hidden; cursor: pointer; border: 2px solid transparent;
+  flex-co rút: 0; width: clamp(72px, 7vw, 100px); aspect-ratio: 4/3;
+  border-radius: 6px; overflow: hidden; cursor: pointer; border: 2px solid trong suốt;
   transition: all 0.25s; opacity: 0.5;
 }
 .gallery-thumb:hover { opacity: 0.8; }
@@ -206,7 +206,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
 /* === Logo Badge (glass card for light bg) === */
 .logo-badge {
-  display: inline-block;
+  màn hình: inline-block;
   background: rgba(255,255,255,0.55);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(0,0,0,0.06);
@@ -217,13 +217,13 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 }
 .logo-badge img.cover-logo { margin-bottom: 0; }
 
-/* === Product Stage (enhanced product image display) === */
+/* === Product Stage (enhanced product image màn hình) === */
 .product-stage {
   position: relative;
 }
 .product-stage::before {
   content: ''; position: absolute; inset: -30px; border-radius: var(--radius);
-  background: radial-gradient(ellipse at center, rgba(125,147,133,0.08) 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(125,147,133,0.08) 0%, trong suốt 65%);
   pointer-events: none; z-index: 0;
 }
 .product-stage img {
@@ -233,7 +233,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 /* === Product Slide Specific === */
 .prod-desc { margin-bottom: clamp(8px, 1.5vh, 16px); }
 .prod-apps-title { font-size: clamp(0.7rem, 0.85vw, 0.8rem); font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
-.prod-features { display: grid; grid-template-columns: 1fr; gap: clamp(8px, 1.5vh, 16px); margin-top: var(--content-gap); }
+.prod-features { màn hình: grid; grid-template-columns: 1fr; gap: clamp(8px, 1.5vh, 16px); margin-top: var(--content-gap); }
 .prod-feature-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: clamp(10px, 1.5vw, 16px); }
 .prod-feature-item h4 { font-size: clamp(0.7rem, 0.85vw, 0.8rem); color: var(--accent); margin-bottom: 4px; }
 
@@ -241,7 +241,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .contact-page { text-align: center; }
 .contact-page h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 8px; }
 .contact-grid {
-  display: grid; grid-template-columns: minmax(280px, 560px); justify-content: center;
+  màn hình: grid; grid-template-columns: minmax(280px, 560px); justify-content: center;
   gap: clamp(16px, 2.5vw, 32px);
   margin-top: clamp(24px, 4vh, 48px); text-align: left; max-width: 1100px;
   margin-left: auto; margin-right: auto;
@@ -256,14 +256,14 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   margin-bottom: clamp(12px, 1.5vh, 16px); font-weight: 600;
 }
 .contact-info-grid {
-  display: grid; gap: clamp(10px, 1.5vh, 16px);
+  màn hình: grid; gap: clamp(10px, 1.5vh, 16px);
 }
 .contact-info-row {
-  display: flex; gap: clamp(8px, 1vw, 12px); align-items: flex-start;
+  màn hình: flex; gap: clamp(8px, 1vw, 12px); align-items: flex-start;
   font-size: clamp(0.8rem, 1vw, 0.95rem); color: var(--text); line-height: 1.6;
 }
 .contact-info-row .ci-icon {
-  flex-shrink: 0; color: var(--accent); font-weight: 600;
+  flex-co rút: 0; color: var(--accent); font-weight: 600;
   min-width: clamp(20px, 2vw, 28px); margin-top: 1px;
 }
 .form-placeholder {
@@ -272,7 +272,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 }
 .form-placeholder .contact-card {
   border-style: dashed; opacity: 0.7;
-  display: flex; align-items: center; justify-content: center;
+  màn hình: flex; align-items: center; justify-content: center;
   min-height: clamp(80px, 12vh, 120px);
 }
 .form-placeholder .contact-card p {
@@ -492,7 +492,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
      PRODUCT SLIDES: 22 products, 1 per slide
      ================================================================ -->
 
-<!-- SLIDE 7: PE Coated Electronic Film -->
+<!-- SLIDE 7: PE Phủ Electronic Film -->
 <section class="slide" data-slide="5">
   <div class="bg-grid"></div>
   <div class="slide-content">
@@ -505,34 +505,58 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Kính bảo vệ, PMMA, PC, màng ITO, PET, LGP, chi tiết phun đúc bóng, màn hình cảm ứng</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-coated.png" alt="PE Coated Electronic Film" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-coated.png" alt="PE Phủ Electronic Film" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL50-05AP</td><td>35~100</td><td>5±2</td><td>Màng bảo vệ tấm nhựa plastic</td><td>PMMA, PC & vật liệu composite PMMA+PC</td></tr>
-              <tr><td>DL50-09AP</td><td>35~80</td><td>8±3</td><td>Màng vận chuyển kính cảm ứng</td><td>ITO film, OGS touch panels, v.v.</td></tr>
-              <tr><td>DL60-08AP</td><td>40~80</td><td>7±2</td><td>Màng chuyển kính cảm ứng, không sương, không để lại keo</td><td>ITO film, OGS touch panels, v.v.</td></tr>
-              <tr><td>DL50-20AP</td><td>40~80</td><td>10±4</td><td>Màng tấm nhựa cứng — PMMA cứng, PC cứng và PMMA+PC composite cứng</td><td>Thép phủ màu, tấm cắt/phế liệu</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Đặc Điểm</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-05AP</td>
+                    <td data-label="Độ Dày">35–100</td>
+                    <td data-label="Lực Bóc">5±2</td>
+                    <td data-label="Đặc Điểm">Màng bảo vệ tấm nhựa</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMA, PC &amp; Tấm composite PMMA+PC</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-09AP</td>
+                    <td data-label="Độ Dày">35–80</td>
+                    <td data-label="Lực Bóc">8±3</td>
+                    <td data-label="Đặc Điểm">Màng bảo vệ vận chuyển kính cảm ứng</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Màng ITO, Tấm cảm ứng OGS &amp; linh kiện điện tử cao cấp</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL60-08AP</td>
+                    <td data-label="Độ Dày">40–80</td>
+                    <td data-label="Lực Bóc">7±2</td>
+                    <td data-label="Đặc Điểm">Màng bảo vệ trung chuyển kính cảm ứng</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Màng ITO, Tấm cảm ứng OGS &amp; linh kiện điện tử cao cấp</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-20AP</td>
+                    <td data-label="Độ Dày">40–80</td>
+                    <td data-label="Lực Bóc">10±4</td>
+                    <td data-label="Đặc Điểm">Màng tấm nhựa phủ cứng, không mờ, không để lại keo</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Phủ cứng PMMA, PC &amp; tấm composite</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
 </section>
 
-<!-- SLIDE 8: PE Embossed Film -->
+<!-- SLIDE 8: PE Dập nổi Film -->
 <section class="slide" data-slide="6">
   <div class="bg-grid"></div>
   <div class="slide-content">
@@ -545,34 +569,58 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Vỏ màn hình, LGP, tấm PC, chi tiết phun đúc bóng, thép không gỉ, nhôm mạ điện, thép phủ màu, tấm PET</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-embossed.png" alt="PE Embossed Film" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-embossed.png" alt="PE Dập nổi Film" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL45-05AW</td><td>35~80</td><td>7±3</td><td>LGP, OCA, chi tiết phun bóng cao</td><td></td></tr>
-              <tr><td>DL45-12AW</td><td>35~80</td><td>13±5</td><td>Hoa văn lưới trên keo — dễ dán/gỡ, ít tạo bọt</td><td>Diffuser sheets & ứng dụng thoát khí</td></tr>
-              <tr><td>DL45-20AW</td><td>35~80</td><td>20±8</td><td></td><td>Thép không gỉ, nhôm mạ, thép phủ màu</td></tr>
-              <tr><td>DL80-40AW</td><td>40~100</td><td>40±12</td><td></td><td></td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-05AW</td>
+                    <td data-label="Độ Dày (μm)">35–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">7±3</td>
+                    <td data-label="Ghi Chú">Dập nổi adhesive pattern, easy apply and remove, minimal bubble formation</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Light guide plate, OCA, high-gloss injection molded parts</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-12AW</td>
+                    <td data-label="Độ Dày (μm)">35–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">13±5</td>
+                    <td data-label="Ghi Chú">Dập nổi adhesive pattern, easy apply and remove, minimal bubble formation</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Tấm khuếch tán and other bubble-release product ứng dụngs</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-20AW</td>
+                    <td data-label="Độ Dày (μm)">35–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">20±8</td>
+                    <td data-label="Ghi Chú">Dập nổi adhesive pattern, easy apply and remove, minimal bubble formation</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Thép không gỉ, electroplated nhôm, color-coated steel tấm surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL80-40AW</td>
+                    <td data-label="Độ Dày (μm)">40–100</td>
+                    <td data-label="Lực Bóc (gf/25mm)">40±12</td>
+                    <td data-label="Ghi Chú">Dập nổi adhesive pattern, easy apply and remove, minimal bubble formation</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Màu Sắc-coated steel, die-cut carrier and waste removal</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
 </section>
 
-<!-- SLIDE 9: PE Anti-Static Coated Film -->
+<!-- SLIDE 9: PE Anti-Static Phủ Film -->
 <section class="slide" data-slide="7">
   <div class="bg-grid"></div>
   <div class="slide-content">
@@ -590,23 +638,47 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật — Màng Kháng Tĩnh Điện</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL45-05AWM</td><td>35~80</td><td>7±3</td><td>Lưới xám chống tĩnh điện — Điện trở suất 10⁵~10⁸ Ω</td><td>LGP, OCA, chi tiết phun bóng cao</td></tr>
-              <tr><td>DL45-12AWM</td><td>35~80</td><td>13±5</td><td>Lưới xám chống tĩnh điện — Điện trở suất 10⁵~10⁸ Ω</td><td>Diffuser sheets & ứng dụng thoát khí</td></tr>
-              <tr><td>DL45-12APM</td><td>35~100</td><td>9±3</td><td>Phẳng xám chống tĩnh điện — Điện trở suất 10⁵~10¹⁰ Ω</td><td>ITO film, OGS touch panels, v.v.</td></tr>
-              <tr><td>DL50-05APK</td><td>35~100</td><td>5±2</td><td>Phẳng trong chống tĩnh điện — Điện trở suất 10⁹~10¹¹ Ω</td><td>Chống tĩnh điện, cho nhiều quy trình panel cảm ứng</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-05AWM</td>
+                    <td data-label="Độ Dày (μm)">35–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">7±3</td>
+                    <td data-label="Ghi Chú">gray kháng tĩnh mesh，Bề Mặt Resistivity 10⁵⁻⁸Ω</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Light guide plate, OCA, high-gloss injection molded parts</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-12AWM</td>
+                    <td data-label="Độ Dày (μm)">35–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">13±5</td>
+                    <td data-label="Ghi Chú">gray kháng tĩnh mesh，Bề Mặt Resistivity 10⁵⁻⁸Ω</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Tấm khuếch tán and other bubble-release product ứng dụngs</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-12APM</td>
+                    <td data-label="Độ Dày (μm)">35–100</td>
+                    <td data-label="Lực Bóc (gf/25mm)">9±3</td>
+                    <td data-label="Ghi Chú">gray kháng tĩnh smooth，Bề Mặt Resistivity 10⁵⁻¹⁰Ω</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Màng ITO、Tấm cảm ứng OGS and cao cấp điện tửSheet</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-05APK</td>
+                    <td data-label="Độ Dày (μm)">35–100</td>
+                    <td data-label="Lực Bóc (gf/25mm)">5±2</td>
+                    <td data-label="Ghi Chú">trong suốt kháng tĩnh smooth，Bề Mặt Resistivity 10⁹⁻¹¹Ω</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Touch panels with various process treatments</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -625,28 +697,57 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Thép phủ màu, tấm thép không gỉ xước/BA, tấm ốp kim loại thiết bị gia dụng cao cấp</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-appliance-panel.png" alt="Appliance Panel Film" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-thiết bị gia dụng-panel.png" alt="Appliance Panel Film" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL50-35DXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>50±15</td><td>Độ bám dính tích lũy thấp — Tấm thép không gỉ chải</td></tr>
-              <tr><td>DL50-60AXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>120±50</td><td>Độ bám dính tốt — Tấm phủ màu bóng cao</td></tr>
-              <tr><td>DL50-150AXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>250±70</td><td>Độ bám dính & hiệu suất ổn định — Tấm phủ màu chải mịn</td></tr>
-              <tr><td>DL50-380AXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>400±120</td><td>Trọng lượng phủ cao, bám dính mạnh — Tấm phun & bề mặt thô</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-35DXQ</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">50±15</td>
+                    <td data-label="Ghi Chú">Minimal adhesion build-up</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Thép không gỉ matte tấm industry</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-60AXQ</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">120±50</td>
+                    <td data-label="Ghi Chú">Good adhesion</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">High-gloss color-coated tấm</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-150AXQ</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">250±70</td>
+                    <td data-label="Ghi Chú">Stable adhesion and performance</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Fine matte color-coated tấm</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-380AXQ</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">400±120</td>
+                    <td data-label="Ghi Chú">High coating weight, strong adhesion</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Spray-coated and other rough tấms</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -670,23 +771,52 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL45-45AT</td><td>LDPE+LLDPE</td><td>30~80</td><td>50±15</td><td>Độ kết dính tốt, ổn định — Tấm thép không gỉ</td></tr>
-              <tr><td>DL70K-45AT</td><td>LDPE+LLDPE</td><td>30~80</td><td>70±20</td><td>Ổn định, độ bám dính tích lũy thấp — Tấm acrylic</td></tr>
-              <tr><td>DL50-180AT</td><td>LDPE+LLDPE+HDPE</td><td>35~80</td><td>300±80</td><td>Ổn định, bám dính mạnh — Tấm nội thất soft-touch</td></tr>
-              <tr><td>DL60-450AT</td><td>LDPE+LLDPE+HDPE</td><td>50~150</td><td>400±100</td><td>Trọng lượng phủ cao, bám dính mạnh — Excimer, tấm chống bẩn</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-45AT</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE</td>
+                    <td data-label="Độ Dày (μm)">30–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">50±15</td>
+                    <td data-label="Ghi Chú">Excellent cohesion, stable performance</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Thép không gỉ tấm</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL70K-45AT</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE</td>
+                    <td data-label="Độ Dày (μm)">30–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">70±20</td>
+                    <td data-label="Ghi Chú">Stable performance, minimal adhesion build-up</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Tấm Acrylic</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-180AT</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE+HDPE</td>
+                    <td data-label="Độ Dày (μm)">35–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">300±80</td>
+                    <td data-label="Ghi Chú">Stable performance, strong adhesion</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Skin-feel furniture wood panel</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL60-450AT</td>
+                    <td data-label="Vật Liệu Nền">LDPE+LLDPE+HDPE</td>
+                    <td data-label="Độ Dày (μm)">50–150</td>
+                    <td data-label="Lực Bóc (gf/25mm)">400±100</td>
+                    <td data-label="Ghi Chú">High coating weight, strong adhesion</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Excimer, anti-stain furniture wood panels</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -705,28 +835,57 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>BEF, tấm khuếch tán, LGP, tấm quang học, quy trình IMD/IML, vỏ điện tử, kính quang học</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-pp-film.png" alt="PP Protective Film" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-pp-màng.png" alt="PP Protective Film" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL50-80APH</td><td>LDPE+PP</td><td>40~80</td><td>40±15</td><td>80°C / 30 phút — LGP</td></tr>
-              <tr><td>DL50-300APW</td><td>CPP</td><td>40~80</td><td>280±80</td><td>90°C / 30 phút — Nhựa chải, BEF</td></tr>
-              <tr><td>DL60-380APC</td><td>Clear CPP</td><td>40~80</td><td>350±100</td><td>90°C / 30 phút — Kính quang học điện tử</td></tr>
-              <tr><td>DL45-80APO</td><td>CPO</td><td>40~80</td><td>20±8</td><td>90°C / 30 phút — Tấm nhựa cứng</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-80APH</td>
+                    <td data-label="Vật Liệu Nền">LDPE+PP</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">40±15</td>
+                    <td data-label="Ghi Chú">80℃/30min</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Light guide plate</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-300APW</td>
+                    <td data-label="Vật Liệu Nền">CPP</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">280±80</td>
+                    <td data-label="Ghi Chú">90℃/30min</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Plastic matte tấm, brightness enhancement màng</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL60-380APC</td>
+                    <td data-label="Vật Liệu Nền">Trong suốt CPP</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">350±100</td>
+                    <td data-label="Ghi Chú">90℃/30min</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Electronic optical glass</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL45-80APO</td>
+                    <td data-label="Vật Liệu Nền">CPO</td>
+                    <td data-label="Độ Dày (μm)">40–80</td>
+                    <td data-label="Lực Bóc (gf/25mm)">20±8</td>
+                    <td data-label="Ghi Chú">90℃/30min</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Plastic phủ cứng tấm</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -750,27 +909,75 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Nền</th>
-                <th>Lớp Keo</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL25-V01AG</td><td>PE</td><td>POE</td><td>25±4</td><td>0~1</td><td>Bảo vệ trước mạ gương, không ảnh hưởng độ bám dính mạ</td><td>PMMA, PC, v.v. — tấm dùng cho mạ</td></tr>
-              <tr><td>DL50-V01AG</td><td>PE</td><td>POE</td><td>50±4</td><td>0~1</td><td>Bảo vệ chuyển tấm / sau in</td><td>PMMA, PC, PET, kính tiêu chuẩn</td></tr>
-              <tr><td>DL50-V02AG</td><td>PE</td><td>POE</td><td>50±4</td><td>0~1</td><td>Độ hấp phụ tốt, ít gel — tấm chất lượng cao hơn</td><td>PMMA, kính, v.v.</td></tr>
-              <tr><td>DL50-V02AZ</td><td>PE</td><td>POE</td><td>50±4</td><td>0~1</td><td>Không silicon, mức dyne ≥36, chịu được 70–80°C</td><td>Kính ô tô, kính điện thoại</td></tr>
-              <tr><td>DL70-V03AG</td><td>PE</td><td>POE</td><td>70±4</td><td>1~2</td><td>Độ bám dính tích lũy tối thiểu</td><td>PET, bảo vệ reflector</td></tr>
-              <tr><td>DL50-V05AG</td><td>PE</td><td>POE</td><td>50±4</td><td>2~3</td><td>Lớp mềm hơn, hấp phụ tốt hơn</td><td>Kính quang học, tấm PMMA</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền Layer</th>
+                    <th>Lớp Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL25-V01AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Tổng Độ Dày (μm)">25±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">0-1</td>
+                    <td data-label="Ghi Chú">Pre-plating protection, does not affect plating adhesion</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMA、PCElectroplating-required tấms</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V01AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">0-1</td>
+                    <td data-label="Ghi Chú">Sheet trung chuyển or post-screen-in ấn protection</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMA、PC、PET、Standard glass tấms</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V02AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">0-1</td>
+                    <td data-label="Ghi Chú">Good adsorption, fewer crystal points</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMA、Glass and higher appearance requirement tấms</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V02AZ</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">0-1</td>
+                    <td data-label="Ghi Chú">silicone-free，dyne value≥36，Kháng Nhiệt70-80℃</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Kính ô tô, nắp kính điện thoại</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL70-V03AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Tổng Độ Dày (μm)">70±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">1-2</td>
+                    <td data-label="Ghi Chú">Minimal adhesion build-up</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PET、Reflector tấm protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V05AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">2-3</td>
+                    <td data-label="Ghi Chú">Softer adhesive layer, better adsorption</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Optical glass, PMMA tấms</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -794,31 +1001,63 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Nền</th>
-                <th>Lớp Keo</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL35-V30AG</td><td>PE</td><td>Modified SEBS</td><td>35±4</td><td>2~4</td><td>Chịu nhiệt cao, hấp phụ tốt</td><td>PVC, PMMA, PET, v.v. — tấm bóng cao, chịu nhiệt</td></tr>
-              <tr><td>DL50-V300CG</td><td>PE</td><td>Modified SEBS</td><td>50±4</td><td>100~300</td><td>Độ bám dính tích lũy thấp, có thể dập</td><td>Tấm thép không gỉ chải hoặc bóng</td></tr>
-              <tr><td>DL50-V600AG</td><td>PE</td><td>Modified SEBS</td><td>50±4</td><td>400~600</td><td>Độ bám cao, bám dính tốt trên bề mặt thô</td><td>Tấm phủ màu hoặc bề mặt mờ</td></tr>
-              <tr><td>DL80-V800AG</td><td>PE</td><td>Modified SEBS</td><td>80±4</td><td>600~1000</td><td>Độ bám cao hơn, bề mặt chuyển UV</td><td>Tấm kính thiết bị gia dụng, tấm cát thô thép không gỉ</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền Layer</th>
+                    <th>Lớp Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL35-V30AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Tổng Độ Dày (μm)">35±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">2-4</td>
+                    <td data-label="Ghi Chú">High temperature resistant, good adsorption</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PVC、PMMA、PETHigh-temperature and glossy high-tack tấms</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V300CG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">100-300</td>
+                    <td data-label="Ghi Chú">Minimal adhesion build-up, stampable</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Tấm thép không gỉ xước hoặc bóng</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V600AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">400-600</td>
+                    <td data-label="Ghi Chú">High tack, good conformability to rough surfaces</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Màu Sắc-coated or surface-textured tấm materials</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL80-V800AG</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Tổng Độ Dày (μm)">80±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">600-1000</td>
+                    <td data-label="Ghi Chú">Higher tack, specifically for UV trung chuyển in ấn surfaces</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Panel kính thiết bị gia dụng, thép không gỉ coarse matte panels</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
 </section>
 
-<!-- SLIDE 15: Matte Low-Tack Self-Adhesive Film -->
+<!-- SLIDE 15: Mờ Low-Tack Self-Adhesive Film -->
 <section class="slide" data-slide="13">
   <div class="bg-grid"></div>
   <div class="slide-content">
@@ -831,38 +1070,83 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Tấm PET, tấm PC đùn, tấm PMMA đùn &mdash; bảo vệ trong gia công và vận chuyển</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-lowtack.png" alt="Matte Low-Tack" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-lowtack.png" alt="Mờ Low-Tack" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Mờ<br>(%)</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL25-V04AGF</td><td>PE</td><td>POE</td><td>50%</td><td>25±4</td><td>2~3</td><td>Độ mờ cao hơn, tối đa 50°C</td><td>Tấm PMMA thị trường tiêu chuẩn, tấm PVC</td></tr>
-              <tr><td>DL30-V02AGE</td><td>PE+PP</td><td>POE</td><td>30%</td><td>30±4</td><td>1~2</td><td>Chịu 200°C, mức dyne ≥36</td><td>Bảo vệ kính nền, bảo vệ composite sau mạ</td></tr>
-              <tr><td>DL50-V03AGH</td><td>PE+PP</td><td>POE</td><td>10%</td><td>50±4</td><td>0~1</td><td>Không nhăn ở 70°C, không di chuyển</td><td>Tấm PMMA cứng</td></tr>
-              <tr><td>DL60-V02GGE</td><td>PE+PP</td><td>POE</td><td>30%</td><td>60±4</td><td>1~2</td><td>Độ bám mềm hơn, tái dán tốt, thay thế một số màng cast</td><td>PMMA cấp hiển thị, LGP</td></tr>
-              <tr><td>DL70-V05AGH</td><td>PE+PP</td><td>POE</td><td>10%</td><td>70±4</td><td>3~4</td><td>Không nhăn ở 70°C, không di chuyển — độ bám cao hơn trên tấm dán</td><td>PMMA LGP</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền Layer</th>
+                    <th>Lớp Keo</th>
+                    <th>Độ Mờ</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL25-V04AGF</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Độ Mờ">50%</td>
+                    <td data-label="Tổng Độ Dày (μm)">25±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">2-3</td>
+                    <td data-label="Ghi Chú">Higher Độ Mờ, withstands 50°C</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Standard PMMA commercial tấms, tấm backing ứng dụngs</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL30-V02AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">30±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">1-2</td>
+                    <td data-label="Ghi Chú">Withstands 200°C, dyne value ≥36</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Vật Liệu Nền glass protection, post-plating composite panel protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL50-V03AGH</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Độ Mờ">10%</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">0-1</td>
+                    <td data-label="Ghi Chú">Withstands 70°C without wrinkling, no leaching</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMA hardened tấms</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL60-V02GGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">60±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">1-2</td>
+                    <td data-label="Ghi Chú">Soft adhesive with excellent re-lamination, can replace some cast màngs</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Display-grade PMMA light guide plates</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL70-V05AGH</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">POE</td>
+                    <td data-label="Độ Mờ">10%</td>
+                    <td data-label="Tổng Độ Dày (μm)">70±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">3-4</td>
+                    <td data-label="Ghi Chú">Withstands 70°C without wrinkling, no leaching</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMA light guide plates requiring higher adhesion</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
 </section>
 
-<!-- SLIDE 16: Matte Medium-Tack Self-Adhesive Film -->
+<!-- SLIDE 16: Mờ Medium-Tack Self-Adhesive Film -->
 <section class="slide" data-slide="14">
   <div class="bg-grid"></div>
   <div class="slide-content">
@@ -875,39 +1159,93 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Tấm PVC, gia công tấm composite PC/PMMA, tấm PMMA đúc/đùn</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-midtack.png" alt="Matte Medium-Tack" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-midtack.png" alt="Mờ Medium-Tack" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Mờ<br>(%)</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL25K-V30AGF</td><td>PE</td><td>Modified SEBS</td><td>50%</td><td>25±4</td><td>5±2</td><td>Có thể in lụa với màng nền</td><td>Tấm PVC</td></tr>
-              <tr><td>DL40-V04AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>4±2</td><td>Dùng cho nền trong quy trình phủ, chịu ≥70°C</td><td>Bảo vệ composite sau mạ — PC/PMMA</td></tr>
-              <tr><td>DL40-V08AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>6±2</td><td>Bảo vệ quy trình composite</td><td>Dùng cho nền trong quy trình dán — chịu ≥70°C</td></tr>
-              <tr><td>DL40-V15AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>15±5</td><td>Yêu cầu độ bám cao hơn</td><td>Dùng cho nền trong quy trình dán — chịu ≥70°C, PMMA LGP</td></tr>
-              <tr><td>DL40-V150AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>20±10</td><td>Yêu cầu độ bám cao hơn</td><td>PMMA LGP</td></tr>
-              <tr><td>DL60K-V10AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>≥10%</td><td>60±4</td><td>10±5</td><td>Phù hợp dán nguội, có thể cắt laser</td><td>Tấm PMMA đúc, PMMA, PS đùn</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền Layer</th>
+                    <th>Lớp Keo</th>
+                    <th>Độ Mờ</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL25K-V30AGF</td>
+                    <td data-label="Vật Liệu Nền Layer">PE</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">50%</td>
+                    <td data-label="Tổng Độ Dày (μm)">25±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">5±2</td>
+                    <td data-label="Ghi Chú">Screen-printable with màng on</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PVCSheet</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V04AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">4±2</td>
+                    <td data-label="Ghi Chú">coatingProcesslamination，Kháng Nhiệt70℃</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PC/PMMAComposite Sheetprocess protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V08AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">6±2</td>
+                    <td data-label="Ghi Chú">coatingProcesslamination，Kháng Nhiệt70℃</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PC/PMMAComposite Sheetprocess protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V15AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">15±5</td>
+                    <td data-label="Ghi Chú">Transfer print surface process lamination, kháng nhiệt to 70℃℃</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PC/PMMAComposite Sheetprocess protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V150AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">20±10</td>
+                    <td data-label="Ghi Chú">Transfer print surface process lamination, kháng nhiệt to 70℃℃</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PC/PMMAComposite Sheetprocess protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL60K-V10AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">≥10%</td>
+                    <td data-label="Tổng Độ Dày (μm)">60±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">10±5</td>
+                    <td data-label="Ghi Chú">Thích hợp cho cán nguội, tương thích cắt laser</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMACast tấm, PMMA/PS extruded tấm</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
 </section>
 
-<!-- SLIDE 17: Matte High-Tack Self-Adhesive Film -->
+<!-- SLIDE 17: Mờ High-Tack Self-Adhesive Film -->
 <section class="slide" data-slide="15">
   <div class="bg-grid"></div>
   <div class="slide-content">
@@ -920,33 +1258,87 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Tấm gỗ phủ, mặt lưng điện thoại mờ, bề mặt kết cấu LGP, tấm khuếch tán, bảo vệ BEF</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-hightack.png" alt="Matte High-Tack" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-hightack.png" alt="Mờ High-Tack" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Mờ<br>(%)</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DL40-V200AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>200±100</td><td>Cho bề mặt hoàn thiện mờ</td><td>Tấm gỗ phủ, tấm khuếch tán hiển thị, LGP</td></tr>
-              <tr><td>DL40-V650AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>≥30%</td><td>40±4</td><td>400±250</td><td>Cho bề mặt hoàn thiện soft-touch</td><td>Tấm gỗ soft-touch</td></tr>
-              <tr><td>DL60-V100AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>80%</td><td>60±4</td><td>100±50</td><td>Bề mặt kết cấu — dễ tháo sau ép nóng, kiểm soát gel nghiêm ngặt</td><td>Bề mặt kết cấu PMMA LGP</td></tr>
-              <tr><td>DL50-V20AGE</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>400±150</td><td>Độ bám ban đầu cao, dễ dán, lực tháo cuộn thấp</td><td>Diffuser, bảo vệ BEF</td></tr>
-              <tr><td>DL35-V200AGE</td><td></td><td></td><td></td><td></td><td></td><td>Độ bám ban đầu cao, dễ dán, lực tháo cuộn thấp</td><td>Da, tấm cát thô</td></tr>
-              <tr><td>DL70K-V300GGH</td><td>PE+PP</td><td>Modified SEBS</td><td>80%</td><td>70±4</td><td>100±50</td><td>LGP cấp chiếu sáng tiêu chuẩn</td><td>Bề mặt kết cấu PMMA LGP</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền Layer</th>
+                    <th>Lớp Keo</th>
+                    <th>Độ Mờ</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V200AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">200±100</td>
+                    <td data-label="Ghi Chú">Tương thích với tấm bề mặt mờ</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Mờ surface phone back cover protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V650AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">≥30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">400±250</td>
+                    <td data-label="Ghi Chú">Tương thích với tấm bề mặt cảm giác da</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Skin-feel surface wood panel</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL60-V100AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">80%</td>
+                    <td data-label="Tổng Độ Dày (μm)">60±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">100±50</td>
+                    <td data-label="Ghi Chú">Structural surface protection, easy removal after hot pressing, strict crystal point control</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMALight guide plate structural surface</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL40-V400AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">30%</td>
+                    <td data-label="Tổng Độ Dày (μm)">40±4 / 50±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">400±150</td>
+                    <td data-label="Ghi Chú">High initial tack for easy lamination, low unwind force</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Tấm khuếch tán and brightness enhancement màng protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL35-V200AGE</td>
+                    <td data-label="Vật Liệu Nền Layer">—</td>
+                    <td data-label="Lớp Keo">—</td>
+                    <td data-label="Độ Mờ">—</td>
+                    <td data-label="Tổng Độ Dày (μm)">35±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">200±100</td>
+                    <td data-label="Ghi Chú">—</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">—</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL70K-V300GGH</td>
+                    <td data-label="Vật Liệu Nền Layer">PE+PP</td>
+                    <td data-label="Lớp Keo">SEBS biến tính</td>
+                    <td data-label="Độ Mờ">80%</td>
+                    <td data-label="Tổng Độ Dày (μm)">70±4</td>
+                    <td data-label="Lực Bóc (gf/25mm)">100±50</td>
+                    <td data-label="Ghi Chú">General lighting grade light guide plate</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">PMMALight guide plate structural surface</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -970,67 +1362,137 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Keo</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>TA40A1-10P</td><td>Acrylic</td><td>43</td><td>3±1</td><td>Bám dính ổn định, dán tốt</td><td>Lớp nền, loại bỏ phế liệu</td></tr>
-              <tr><td>TA25A2-11D</td><td>Acrylic</td><td>30</td><td>6±2</td><td>Cắt khuôn không bụi</td><td>Tấm quy trình IMT/IMB, bảo vệ chi tiết cắt khuôn</td></tr>
-              <tr><td>TA38A44-11K2</td><td>Acrylic</td><td>50</td><td>3±2</td><td>Màng chống tĩnh điện</td><td>LED, ITO, bảo vệ ống kính quang học</td></tr>
-              <tr><td>TA50A44-18T</td><td>Acrylic</td><td>60</td><td>20±10</td><td>Chịu nhiệt cao, không để lại keo, độ rão thấp</td><td>Bảo vệ kính in/phủ</td></tr>
-              <tr><td>TA75A47-31</td><td>Acrylic</td><td>95</td><td>200±100</td><td>Độ bám ban đầu cao, thấm ướt mạnh</td><td>Bảo vệ tấm da, cát thô</td></tr>
-              <tr><td>TA50A46-43U</td><td>Acrylic</td><td>65</td><td>1500±300</td><td>Băng dicing UV</td><td>Xử lý wafer bán dẫn</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA40A1-10P</td>
+                    <td data-label="Keo">Acrylic Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">43</td>
+                    <td data-label="Lực Bóc (gf/25mm)">3±1</td>
+                    <td data-label="Ghi Chú">Stable tack, excellent lamination performance</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Lớp Mang and waste removal</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA25A2-11D</td>
+                    <td data-label="Keo">Acrylic Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">30</td>
+                    <td data-label="Lực Bóc (gf/25mm)">6±2</td>
+                    <td data-label="Ghi Chú">Die-cut without dust generation</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">IMT/IMBIMT/IMB process various tấms/die-cut parts surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA38A44-11K2</td>
+                    <td data-label="Keo">Acrylic Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">50</td>
+                    <td data-label="Lực Bóc (gf/25mm)">3±2</td>
+                    <td data-label="Ghi Chú">Kháng Tĩnh màng bảo vệ</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">LED、ITO、LED, ITO, optical lens surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA50A44-18T</td>
+                    <td data-label="Keo">Acrylic Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">60</td>
+                    <td data-label="Lực Bóc (gf/25mm)">20±10</td>
+                    <td data-label="Ghi Chú">Kháng nhiệt, không để lại keo, low adhesion build-up</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Glass screen in ấn or high-temperature coating process protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA75A47-31</td>
+                    <td data-label="Keo">Acrylic Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">95</td>
+                    <td data-label="Lực Bóc (gf/25mm)">200±100</td>
+                    <td data-label="Ghi Chú">High initial tack, strong conformability</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Leather, coarse matte, and textured panel surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA50A46-43U</td>
+                    <td data-label="Keo">Acrylic Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">65</td>
+                    <td data-label="Lực Bóc (gf/25mm)">1500±300</td>
+                    <td data-label="Ghi Chú">UVUV-release màng</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Semiconductor wafer processing protection</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
 </section>
 
-<!-- SLIDE 19: PET Silicone Protective Film -->
+<!-- SLIDE 19: PET Silicon Protective Film -->
 <section class="slide" data-slide="17">
   <div class="bg-grid"></div>
   <div class="slide-content">
     <p class="section-num reveal">04 &mdash; Sản Phẩm &middot; 13/22</p>
     <div class="split-layout">
       <div class="split-left">
-        <h2 class="reveal">Màng Bảo Vệ PET Silicone</h2>
+        <h2 class="reveal">Màng Bảo Vệ PET Silicon</h2>
         <p class="reveal prod-desc">Nền PET với lớp tráng silicone một mặt, sản xuất trong phòng sạch Class 1000. Độ bám dính ổn định, thoát khí tốt, chịu nhiệt cao, độ dão thấp. Độ trong suốt và cơ tính tốt.</p>
         <div class="prod-features reveal">
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Kính cảm ứng, vật liệu màng, bề mặt kim loại, kính, xốp, bảo vệ tấm khuếch tán, quy trình nhiệt độ cao</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-silicone.png" alt="PET Silicone" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-silicone.png" alt="PET Silicon" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Keo</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>TS50A2-10W</td><td>Silicone</td><td>55</td><td>2±1</td><td>Silicone dạng lưới</td><td>ITO, kính UDG, kính cường lực — Bảo vệ lớp nền, phế liệu, màng</td></tr>
-              <tr><td>TS50A2-09</td><td>Silicone</td><td>55</td><td>2±1</td><td>Silicone phẳng, ổn định, thoát khí tốt</td><td>Bảo vệ lớp nền, phế liệu, màng</td></tr>
-              <tr><td>TS50A24-12</td><td>Silicone</td><td>60</td><td>6±2</td><td>Bám dính ổn định, thoát khí tốt</td><td>Bảo vệ kính, xốp, diffuser</td></tr>
-              <tr><td>TS75A44N-21</td><td>Silicone</td><td>85</td><td>35±5</td><td>Chịu nhiệt cao, độ rão thấp</td><td>Kính, bảo vệ quy trình nhiệt độ cao</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TS50A2-10W</td>
+                    <td data-label="Keo">Silicon</td>
+                    <td data-label="Tổng Độ Dày (μm)">55</td>
+                    <td data-label="Lực Bóc (gf/25mm)">2±1</td>
+                    <td data-label="Ghi Chú">Mesh silicone</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Lớp Mang, waste removal, màng material surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TS50A2-09</td>
+                    <td data-label="Keo">Silicon</td>
+                    <td data-label="Tổng Độ Dày (μm)">55</td>
+                    <td data-label="Lực Bóc (gf/25mm)">2±1</td>
+                    <td data-label="Ghi Chú">Smooth silicone, stable tack, excellent air release</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Lớp Mang, waste removal, màng material surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TS50A24-12</td>
+                    <td data-label="Keo">Silicon</td>
+                    <td data-label="Tổng Độ Dày (μm)">60</td>
+                    <td data-label="Lực Bóc (gf/25mm)">6±2</td>
+                    <td data-label="Ghi Chú">Stable tack, excellent air release</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Glass, foam, diffuser tấm surface protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TS75A44N-21</td>
+                    <td data-label="Keo">Silicon</td>
+                    <td data-label="Tổng Độ Dày (μm)">85</td>
+                    <td data-label="Lực Bóc (gf/25mm)">35±5</td>
+                    <td data-label="Ghi Chú">Kháng nhiệt, low adhesion build-up</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Glass, high-temperature process protection</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1054,22 +1516,36 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Lớp Keo</th>
-                <th>Tổng Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>TU50T44-04K2</td><td>PU Adhesive</td><td>30</td><td>0~1</td><td>Chống thời tiết tốt, ít để lại keo</td><td>ITO, kính UDG, kính cường lực hoặc kính ô tô mặt trước/sau</td></tr>
-              <tr><td>TU50A44-09K2</td><td>PU Adhesive</td><td>50</td><td>2±1</td><td>Chống thời tiết tốt, thoát khí nhanh</td><td>Kính cường lực hoặc kính ô tô mặt trước</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TU50T44-04K2</td>
+                    <td data-label="Keo">PUPU Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">30</td>
+                    <td data-label="Lực Bóc (gf/25mm)">0-1</td>
+                    <td data-label="Ghi Chú">Excellent weather resistance, low residue</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">ITO、UDGGlass, kính bảo vệ, or kính ô tô front/back protection</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TU50A44-09K2</td>
+                    <td data-label="Keo">PUPU Keo</td>
+                    <td data-label="Tổng Độ Dày (μm)">50</td>
+                    <td data-label="Lực Bóc (gf/25mm)">2±1</td>
+                    <td data-label="Ghi Chú">Excellent weather resistance, fast air release</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Kính bảo vệ or kính ô tô front protection</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1088,32 +1564,80 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Cố định khung điện thoại, thiết bị gia dụng, dán linh kiện điện tử, tấm từ nano tinh thể &amp; ferrite</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-doubletape.png" alt="Double-Sided Tape" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-doublebăng keo.png" alt="Double-Sided Tape" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DA35ET-N</td><td>PET</td><td>Acrylic</td><td>3μm</td><td>≥400</td><td>Siêu mỏng, có sẵn trong/suốt hoặc đen</td><td>Cố định & dán tấm từ nanocrystalline, ferrite</td></tr>
-              <tr><td>DA57ET</td><td>PET</td><td>Acrylic</td><td>5μm</td><td>≥700</td><td>Siêu mỏng, có sẵn trong/suốt hoặc đen</td><td>Cố định & dán tấm từ nanocrystalline, ferrite</td></tr>
-              <tr><td>DA78ET</td><td>PET</td><td>Acrylic</td><td>7μm</td><td>≥700</td><td>Siêu mỏng, có sẵn trong/suốt hoặc đen</td><td>Cố định & dán tấm từ nanocrystalline, ferrite</td></tr>
-              <tr><td>DA101KT</td><td>PET</td><td>Acrylic</td><td>10~30μm</td><td>≥1000</td><td>Đa độ dày, có sẵn trong/suốt hoặc đen</td><td>Điện thoại, máy tính bảng, cố định thiết bị gia dụng</td></tr>
-              <tr><td>DA303KT</td><td>PET</td><td>Acrylic</td><td>30~100μm</td><td>≥1500</td><td>Đa độ dày, có sẵn trong/suốt hoặc đen</td><td>Cố định LCD siêu nhỏ cho điện thoại — reflector & vật liệu màng</td></tr>
-              <tr><td>DAOCA4K</td><td>Không nền</td><td>Acrylic</td><td>50~175μm</td><td>≥2000</td><td>OCA không nền, độ trong cao</td><td>Điện thoại, máy tính bảng, điện tử, thiết bị gia dụng và các ứng dụng dán khác</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Keo</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA35ET-N</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">3</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;400</td>
+                    <td data-label="Ghi Chú">Ultra-thin series, trong suốt/black available</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Nanocrystalline and ferrite magnetic tấm fixing and bonding</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA57ET</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">5</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;700</td>
+                    <td data-label="Ghi Chú">Ultra-thin series, trong suốt/black available</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Nanocrystalline and ferrite magnetic tấm fixing and bonding</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA78ET</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">7</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;700</td>
+                    <td data-label="Ghi Chú">Ultra-thin series, trong suốt/black available</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Nanocrystalline and ferrite magnetic tấm fixing and bonding</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA101KT</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">10~30</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;1000</td>
+                    <td data-label="Ghi Chú">Multiple thicknesses, trong suốt/black available</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Mobile, tablet, thiết bị gia dụng fixing and bonding</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA303KT</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">30~100</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;1500</td>
+                    <td data-label="Ghi Chú">Multiple thicknesses, trong suốt/black available</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Fixing micro LCD backlight sources for mobile devices</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DAOCA4K</td>
+                    <td data-label="Vật Liệu Nền">Vật Liệu Nền-Free</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">50~175</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;2000</td>
+                    <td data-label="Ghi Chú">Vật Liệu Nền-free high-transparency optical adhesive</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Mobile, tablet, and thiết bị gia dụng product bonding ứng dụngs</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1132,30 +1656,62 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Cố định linh kiện mô-đun đèn nền LCD, cố định FPC, che sáng và cố định ống kính điện thoại</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-lightshielding.png" alt="Light-Shielding Tape" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-lightche chắn.png" alt="Light-Shielding Tape" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(gf/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>DA603KZ</td><td>PET</td><td>Acrylic</td><td>60μm</td><td>≥1500</td><td>Độ bám siêu cao, chịu nhiệt, cắt khuôn xuất sắc</td><td>Ngăn truyền ánh sáng màng LCD/BLU, để cố định</td></tr>
-              <tr><td>DA6014KZ</td><td>PET</td><td>Acrylic</td><td>60μm</td><td>Differential<br>double-sided</td><td>Băng che sáng hai mặt vi sai — Độ bám siêu cao, chịu nhiệt, cắt khuôn xuất sắc</td><td>Ngăn truyền ánh sáng màng LCD/BLU, để cố định & làm lại</td></tr>
-              <tr><td>SA301KZ</td><td>PET</td><td>Acrylic</td><td>30μm</td><td>≥1000</td><td>Chịu nhiệt, cắt khuôn xuất sắc</td><td>Ngăn truyền ánh sáng màng LCD/BLU, để cố định</td></tr>
-              <tr><td>DA603KZW</td><td>PET</td><td>Acrylic</td><td>60μm</td><td>≥1500</td><td>Băng che sáng hai mặt trắng/đen, độ phản xạ cao — Độ bám siêu cao, chịu nhiệt, cắt khuôn xuất sắc</td><td>Ánh sáng/phản xạ, để cố định</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Keo</th>
+                    <th>Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(gf/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA603KZ</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">60</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;1500</td>
+                    <td data-label="Ghi Chú">Ultra-high tack, kháng nhiệt, excellent die-cutting</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Prevent light leakage from LCD/BLU màngs and secure</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA6014KZ</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">60</td>
+                    <td data-label="Lực Bóc (gf/25mm)">Side A &gt;2000/Side B &gt;1000</td>
+                    <td data-label="Ghi Chú">Differential hai mặt light che chắn, ultra-high tack</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Prevent light leakage from LCD/BLU màngs and secure with reworkability</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">SA301KZ</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">30</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;1000</td>
+                    <td data-label="Ghi Chú">Single-side light che chắn, kháng nhiệt, excellent die-cutting</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Prevent light leakage from LCD/BLU màngs and secure</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DA603KZW</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Độ Dày (μm)">60</td>
+                    <td data-label="Lực Bóc (gf/25mm)">&gt;1500</td>
+                    <td data-label="Ghi Chú">Che chắn ánh sáng hai mặt đen/trắng, độ phản xạ cao</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Prevent light leakage/reflection from LCD/BLU màngs and secure</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1179,29 +1735,72 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Độ Dày Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày Keo</th>
-                <th>Độ Cứng<br>Bề Mặt</th>
-                <th>Lực Bóc<br>(N/25mm)</th>
-                <th>Độ Truyền Qua<br>(%)</th>
-                <th>Độ Mờ<br>(%)</th>
-                <th>Ghi Chú</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>SPF-35T</td><td>PET</td><td>50μm</td><td>OCA</td><td>25μm</td><td>HB</td><td>≥1500</td><td>≥90</td><td>≤2</td><td>Có thể in / có thể mạ / có thể chuyển UV</td></tr>
-              <tr><td>SPF-35HF</td><td>PET</td><td>50μm</td><td>OCA</td><td>25μm</td><td>3H</td><td>≥1500</td><td>≥90</td><td>≤1</td><td>Độ cứng cao, chống vân tay (Góc tiếp xúc ≥110°)</td></tr>
-              <tr><td>DL-T125HC</td><td>PET</td><td>100μm</td><td>OCA</td><td>25μm</td><td>3H</td><td>≥1500</td><td>≥90</td><td>≤1</td><td>Chống vân tay (Góc tiếp xúc ≥110°)</td></tr>
-              <tr><td>DL-T125AG7</td><td>PET</td><td>125μm</td><td>OCA</td><td>25μm</td><td>3H</td><td>≥1500</td><td>≥90</td><td>7</td><td>Chống lóa (Tùy chọn: 7%, 15%, 20%)</td></tr>
-              <tr><td>DL-F80AGAR</td><td>PET</td><td>80μm</td><td>OCA</td><td>25μm</td><td>3H</td><td>≥1500</td><td>≥94</td><td>8</td><td>Độ truyền qua cao, chống phản xạ</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền<br/>(μm)</th>
+                    <th>Lớp Keo<br/>(μm)</th>
+                    <th>Hardness</th>
+                    <th>Lực Bóc<br/>(N/25mm)</th>
+                    <th>Transmittance</th>
+                    <th>Độ Mờ<br/>(%)</th>
+                    <th>Special Notes</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">SPF-35T</td>
+                    <td data-label="Vật Liệu Nền">50</td>
+                    <td data-label="Lớp Keo">25</td>
+                    <td data-label="Hardness">HB</td>
+                    <td data-label="Lực Bóc">≥ 1500</td>
+                    <td data-label="Transmittance">≥ 90%</td>
+                    <td data-label="Độ Mờ">≤ 2</td>
+                    <td data-label="Ghi Chú">Printable / electroplatable / UV trung chuyển printable</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">SPF-35HF</td>
+                    <td data-label="Vật Liệu Nền">50</td>
+                    <td data-label="Lớp Keo">25</td>
+                    <td data-label="Hardness">3H</td>
+                    <td data-label="Lực Bóc">≥ 1500</td>
+                    <td data-label="Transmittance">≥ 90%</td>
+                    <td data-label="Độ Mờ">≤ 1</td>
+                    <td data-label="Ghi Chú">High hardness · Anti-fingerprint (water contact angle ≥ 110°)</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL-T125HC</td>
+                    <td data-label="Vật Liệu Nền">100</td>
+                    <td data-label="Lớp Keo">25</td>
+                    <td data-label="Hardness">3H</td>
+                    <td data-label="Lực Bóc">≥ 1500</td>
+                    <td data-label="Transmittance">≥ 90%</td>
+                    <td data-label="Độ Mờ">≤ 1</td>
+                    <td data-label="Ghi Chú">Thick substrate · Anti-fingerprint (water contact angle ≥ 110°)</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL-T125AG7</td>
+                    <td data-label="Vật Liệu Nền">125</td>
+                    <td data-label="Lớp Keo">25</td>
+                    <td data-label="Hardness">3H</td>
+                    <td data-label="Lực Bóc">≥ 1500</td>
+                    <td data-label="Transmittance">≥ 90%</td>
+                    <td data-label="Độ Mờ">7</td>
+                    <td data-label="Ghi Chú">Chống Lóa AG (optional 7% / 15% / 20% Độ Mờ levels)</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">DL-F80AGAR</td>
+                    <td data-label="Vật Liệu Nền">80</td>
+                    <td data-label="Lớp Keo">25</td>
+                    <td data-label="Hardness">3H</td>
+                    <td data-label="Lực Bóc">≥ 1500</td>
+                    <td data-label="Transmittance">≥ 94%</td>
+                    <td data-label="Độ Mờ">8</td>
+                    <td data-label="Ghi Chú">High transmittance · Anti-reflective AR</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1220,30 +1819,65 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Bảo vệ cách điện và cố định điện cực pin Li-ion dạng trụ và lăng trụ</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-termination-tape.png" alt="Termination Tape" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-kết thúc-băng keo.png" alt="Termination Tape" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(N/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>PET (không mã)</td><td>PET</td><td>Acrylic</td><td>30±3</td><td>≥5</td><td>Chống điện phân xuất sắc, độ bám dính cao — Tính chất điện & cách điện vượt trội</td><td>Dán vật liệu điện cực pin Li-ion và cố định, cố định đầu cuối</td></tr>
-              <tr><td>LA16D-600CL</td><td>PET</td><td>Acrylic</td><td>26±3</td><td>5.5±2.75</td><td>Chống điện phân xuất sắc, độ bám dính cao — Tính chất điện & cách điện vượt trội</td><td>Dán vật liệu điện cực pin Li-ion và cố định, cố định đầu cuối</td></tr>
-              <tr><td>LA25D-800CL</td><td>PET</td><td>Acrylic</td><td>50±5</td><td>≥5</td><td>Chống điện phân xuất sắc, độ bám dính cao — Tính chất điện & cách điện vượt trội</td><td>Dán vật liệu điện cực pin Li-ion và cố định, cố định đầu cuối</td></tr>
-              <tr><td>TA50D-1200CL</td><td>PET</td><td>Acrylic</td><td>100±10</td><td>≥8</td><td>Chống điện phân xuất sắc, độ bám dính cao — Tính chất điện & cách điện vượt trội</td><td>Dán vật liệu điện cực pin Li-ion và cố định, cố định đầu cuối</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(N/25mm)</th>
+                    <th>Ghi Chú</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA20D-500CL(Termination)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">30±3</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥5</td>
+                    <td data-label="Ghi Chú">Electrolyte resistant, độ bám dính cao, superior electrical/cách điện, laser-engravable QR code</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA20G-500CL(Termination)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">30±3</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥5</td>
+                    <td data-label="Ghi Chú">Electrolyte resistant, độ bám dính cao, superior electrical/cách điện, laser-engravable QR code</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA16D-600CL</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">26±3</td>
+                    <td data-label="Lực Bóc (N/25mm)">5.5±2.75</td>
+                    <td data-label="Ghi Chú">Electrolyte resistant, độ bám dính cao, superior electrical/cách điện performance</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA25D-800CL</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">50±5</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥5</td>
+                    <td data-label="Ghi Chú">Electrolyte resistant, độ bám dính cao, superior electrical/cách điện performance</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA50D-1200CL</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">100±10</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥8</td>
+                    <td data-label="Ghi Chú">Electrolyte resistant, độ bám dính cao, superior electrical/cách điện performance</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1267,24 +1901,44 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(N/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>(Băng laser xanh)</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>≥5</td><td>Băng laser xanh, mã QR với định danh duy nhất, cho phép truy xuất toàn bộ vòng đời</td><td>Dán vật liệu điện cực pin và cố định, cố định đầu cuối</td></tr>
-              <tr><td>(Băng laser xanh lá)</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>≥5</td><td>Băng laser xanh lá, mã QR với định danh duy nhất, cho phép truy xuất toàn bộ vòng đời</td><td>Dán vật liệu điện cực pin và cố định, cố định đầu cuối</td></tr>
-              <tr><td>(Băng laser xanh)</td><td>PET</td><td>Acrylic</td><td>26±3</td><td>5.5±2.75</td><td>Băng laser xanh, mã QR với định danh duy nhất, cho phép truy xuất toàn bộ vòng đời</td><td>Dán vật liệu điện cực pin và cố định, cố định đầu cuối</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(N/25mm)</th>
+                    <th>Ghi Chú</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA20D-500CL(Laser-Marking)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">30±2</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥5</td>
+                    <td data-label="Ghi Chú">Laser-marked blue băng keo, unique QR code</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA20G-500CL(Laser-Marking)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">30±2</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥5</td>
+                    <td data-label="Ghi Chú">Laser-marked green băng keo, unique QR code</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA16D-600CL(Laser-Marking)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">26±3</td>
+                    <td data-label="Lực Bóc (N/25mm)">5.5±2.75</td>
+                    <td data-label="Ghi Chú">Laser-marked blue băng keo, unique QR code</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1303,28 +1957,41 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Cố định và cách điện đầu cuối điện cực pin điện với truy xuất nguồn gốc duy nhất</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-inkjet-tape.png" alt="Inkjet-Printed Tape" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-phun mực-băng keo.png" alt="Inkjet-Printed Tape" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(N/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>(Băng in phun)</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>≥5</td><td>Băng in phun, mã QR với định danh duy nhất, cho phép truy xuất toàn bộ vòng đời</td><td>Dán vật liệu điện cực pin và cố định, cố định đầu cuối</td></tr>
-              <tr><td>(Băng in phun)</td><td>PET</td><td>Acrylic</td><td>60±3</td><td>≥4</td><td>Băng in phun, mã QR với định danh duy nhất, cho phép truy xuất toàn bộ vòng đời</td><td>Dán vật liệu điện cực pin và cố định, cố định đầu cuối</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(N/25mm)</th>
+                    <th>Ghi Chú</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA20D-500CL(Inkjet-Printing)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">30±2</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥5</td>
+                    <td data-label="Ghi Chú">Inkjet-printed băng keo, unique QR code</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">LA50D-500CL(Inkjet-Printing)</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">60±3</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥4</td>
+                    <td data-label="Ghi Chú">Inkjet-Printing Tape</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1343,30 +2010,53 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Linh kiện điện tử: tụ điện, pin, cuộn cảm &mdash; bọc cách điện bên ngoài; bảo vệ bề mặt và nhận dạng vỏ pin dạng trụ</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-heat-shrink.png" alt="Heat Shrink Tubing" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-heat-co rút.png" alt="Heat Shrink Tubing" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Chiều Rộng Phẳng<br>(mm)</th>
-                <th>Tỷ Lệ Co TD<br>(%)</th>
-                <th>Tỷ Lệ Co MD<br>(%)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>TTG-001</td><td>PET/PVC</td><td>0.1+0.01,−0.03</td><td>74.8±0.3</td><td>50±5</td><td>10±3</td><td>Xanh lá, phân hủy sinh học, tiêu chuẩn môi trường EU — Khả năng chịu va đập & độ dai cao</td><td>Bề mặt vỏ pin trụ — bảo vệ & định danh</td></tr>
-              <tr><td>TTD-001</td><td>PET/PVC</td><td>0.1+0.01,−0.03</td><td>74.8±0.3</td><td>50±5</td><td>10±3</td><td>Xanh lá, phân hủy sinh học, tiêu chuẩn môi trường EU — Khả năng chịu va đập & độ dai cao</td><td>Bề mặt vỏ pin trụ — bảo vệ & định danh</td></tr>
-              <tr><td>TVD-001</td><td>PET/PVC</td><td>0.15±0.02</td><td>260±0.5</td><td>45±5</td><td>15±5</td><td>Xanh lá, phân hủy sinh học, tiêu chuẩn môi trường EU — Khả năng chịu va đập & độ dai cao</td><td>Bề mặt vỏ pin trụ — bảo vệ & định danh</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Chiều Rộng Phẳng<br>(mm)</th>
+                    <th>Độ Co Ngang</th>
+                    <th>Độ Co Dọc</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TTG-001</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Chiều Rộng Phẳng (mm)">74.8±0.3</td>
+                    <td data-label="Độ Co Ngang">50±5%</td>
+                    <td data-label="Độ Co Dọc">10±3%</td>
+                    <td data-label="Ghi Chú">Eco-friendly and degradable, EU environmental standards, high impact strength and toughness</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Pin hình trụ bảo vệ bề mặt vỏ and nhận diện thông tin</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TTD-001</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Chiều Rộng Phẳng (mm)">74.8±0.3</td>
+                    <td data-label="Độ Co Ngang">50±5%</td>
+                    <td data-label="Độ Co Dọc">10±3%</td>
+                    <td data-label="Ghi Chú">Eco-friendly and degradable, EU environmental standards, high impact strength and toughness</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Pin hình trụ bảo vệ bề mặt vỏ and nhận diện thông tin</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TVD-001</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Chiều Rộng Phẳng (mm)">260±0.5</td>
+                    <td data-label="Độ Co Ngang">45±5%</td>
+                    <td data-label="Độ Co Dọc">15±5%</td>
+                    <td data-label="Ghi Chú">Eco-friendly and degradable, EU environmental standards, high impact strength and toughness</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Pin hình trụ bảo vệ bề mặt vỏ and nhận diện thông tin</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
@@ -1385,28 +2075,44 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           <div class="prod-feature-item"><h4>Ứng Dụng</h4><p>Bảo vệ vỏ mô-đun pin điện &mdash; cách điện, chống đâm thủng, chống mài mòn</p></div>
         </div>
       </div>
-      <div class="split-right"><div class="product-stage"><img src="assets/prod-battery-tape.png" alt="Power Battery Tape" class="reveal"></div></div>
+      <div class="split-right"><div class="product-stage"><img src="assets/prod-pin-băng keo.png" alt="Power Battery Tape" class="reveal"></div></div>
     </div>
 
                 <div class="prod-spec-table reveal">
           <h4>Thông Số Kỹ Thuật</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Mã Điển Hình</th>
-                <th>Vật Liệu Nền</th>
-                <th>Lớp Keo</th>
-                <th>Độ Dày<br>(mm)</th>
-                <th>Lực Bóc<br>(N/25mm)</th>
-                <th>Ghi Chú</th>
-                <th>Ứng Dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>TA75D25-1800Z</td><td>PET</td><td>Acrylic</td><td>100±10</td><td>≥15</td><td>Cấu trúc composite, độ bám dính cao, chống cong xuất sắc</td><td>Chủ yếu bảo vệ vỏ mô-đun pin — cách điện, chống đâm thủng & chống mài mòn</td></tr>
-              <tr><td>TA75D75Z-1800Z</td><td>PET</td><td>Acrylic</td><td>100±10</td><td>≥15</td><td>Cấu trúc composite, độ bám dính cao, chống cong xuất sắc</td><td>Chủ yếu bảo vệ vỏ mô-đun pin — cách điện, chống đâm thủng & chống mài mòn</td></tr>
-            </tbody>
-          </table>
+                              <table>
+                    <thead>
+                    <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Vật Liệu Nền</th>
+                    <th>Keo</th>
+                    <th>Tổng Độ Dày<br/>(μm)</th>
+                    <th>Lực Bóc<br/>(N/25mm)</th>
+                    <th>Ghi Chú</th>
+                    <th>Ứng Dụng Khuyến Nghị</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA75D25-1800Z</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">100±10</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥15</td>
+                    <td data-label="Ghi Chú">Kết cấu composite, độ bám dính cao, hiệu suất chống bong tróc xuất sắc</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Power pin module housing protection, cách điện, puncture and abrasion resistance</td>
+                    </tr>
+                    <tr>
+                    <td data-label="Mã Sản Phẩm">TA75D75Z-1800Z</td>
+                    <td data-label="Vật Liệu Nền">PET</td>
+                    <td data-label="Keo">Acrylic</td>
+                    <td data-label="Tổng Độ Dày (μm)">100±10</td>
+                    <td data-label="Lực Bóc (N/25mm)">≥15</td>
+                    <td data-label="Ghi Chú">Kết cấu composite, độ bám dính cao, hiệu suất chống bong tróc xuất sắc</td>
+                    <td data-label="Ứng Dụng Khuyến Nghị">Power pin module housing protection, cách điện, puncture and abrasion resistance</td>
+                    </tr>
+                    </tbody>
+                    </table>
         </div>
 
   </div>
