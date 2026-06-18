@@ -344,7 +344,9 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 }
 @media (max-width: 768px) {
   .prod-spec-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .prod-spec-table table { min-width: 480px; }
+  .prod-spec-table table { min-width: 680px; }
+  .prod-spec-table td { white-space: normal; min-width: 80px; }
+  .prod-spec-table td:first-child { white-space: nowrap; }
 }
 </style>
 </head>
