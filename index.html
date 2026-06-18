@@ -299,6 +299,53 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .prod-features { grid-template-columns: 1fr; }
 }
+
+/* === Product Spec Tables === */
+.prod-spec-table {
+  margin-top: clamp(12px, 2vh, 20px);
+  width: 100%;
+  overflow-x: auto;
+}
+.prod-spec-table h4 {
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.prod-spec-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.65rem, 0.85vw, 0.8rem);
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.prod-spec-table th {
+  background: var(--accent);
+  color: white;
+  padding: clamp(4px, 0.5vw, 8px) clamp(6px, 0.8vw, 12px);
+  text-align: left;
+  font-weight: 600;
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+  white-space: nowrap;
+}
+.prod-spec-table td {
+  padding: clamp(4px, 0.5vw, 8px) clamp(6px, 0.8vw, 12px);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+  white-space: nowrap;
+}
+.prod-spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.prod-spec-table tbody tr:hover {
+  background: var(--accent-glow);
+}
+@media (max-width: 768px) {
+  .prod-spec-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prod-spec-table table { min-width: 480px; }
+}
 </style>
 </head>
 <body>
@@ -458,6 +505,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-coated.png" alt="PE Coated Electronic Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th><th>Ứng Dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL50-05AP</td><td>35~100</td><td>5±2</td><td>Tấm nhựa plastic</td><td>PMMA, PC &amp; PMMA+PC composites</td></tr>
+              <tr><td>DL50-09AP</td><td>35~80</td><td>8±3</td><td>Phim chuyển giao cảm ứng</td><td>ITO film, OGS touch panels, etc.</td></tr>
+              <tr><td>DL60-08AP</td><td>40~80</td><td>7±2</td><td>Không sương, không để lại keo</td><td>ITO film, OGS touch panels, etc.</td></tr>
+              <tr><td>DL50-20AP</td><td>40~80</td><td>10±4</td><td>Tấm nhựa cứng, PMMA/PC cứng</td><td>Thép màu, tấm cắt/phế liệu</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -476,6 +541,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-embossed.png" alt="PE Embossed Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th><th>Ứng Dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL45-05AW</td><td>35~80</td><td>7±3</td><td>LGP, OCA, tấm phun bóng cao</td><td></td></tr>
+              <tr><td>DL45-12AW</td><td>35~80</td><td>13±5</td><td>Mẫu lưới trên keo, giải phóng bọt khí</td><td>Diffuser sheets &amp; ứng dụng thoát khí</td></tr>
+              <tr><td>DL45-20AW</td><td>35~80</td><td>20±8</td><td></td><td>Thép không gỉ, nhôm mạ, thép màu</td></tr>
+              <tr><td>DL80-40AW</td><td>40~100</td><td>40±12</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -494,6 +577,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-antistatic.png" alt="PE Anti-Static Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật — Màng Kháng Tĩnh Điện</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th><th>Ứng Dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL45-05AWM</td><td>35~80</td><td>7±3</td><td>LGP, OCA, tấm phun bóng cao</td><td></td></tr>
+              <tr><td>DL45-12AWM</td><td>35~80</td><td>13±5</td><td>Mẫu lưới xám, điện trở 10⁵~10⁸ Ω</td><td>Diffuser sheets &amp; ứng dụng thoát khí</td></tr>
+              <tr><td>DL45-12APM</td><td>35~100</td><td>9±3</td><td>Mẫu phẳng xám, điện trở 10⁵~10⁸ Ω</td><td>ITO film, OGS touch panels</td></tr>
+              <tr><td>DL50-05APK</td><td>35~100</td><td>5±2</td><td>Mẫu phẳng trong, điện trở 10⁹~10¹¹ Ω</td><td>Quá trình panel cảm ứng</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -512,6 +613,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-appliance-panel.png" alt="Appliance Panel Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL50-35DXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>50±15</td><td>Độ bám dính thấp, tấm thép không gỉ chải</td></tr>
+              <tr><td>DL50-60AXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>120±50</td><td>Co giãn tốt, tấm phun bóng cao</td></tr>
+              <tr><td>DL50-150AXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>250±70</td><td>Ổn định, phun sương &amp; bề mặt thô</td></tr>
+              <tr><td>DL50-380AXQ</td><td>LDPE+LLDPE</td><td>40~80</td><td>400±120</td><td>Trọng lượng phủ cao, bám mạnh</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -530,6 +649,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-waterbased.png" alt="PE Water-Based Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL45-45AT</td><td>LDPE+LLDPE</td><td>30~80</td><td>50±15</td><td>Độ kết dính tốt, ổn định</td></tr>
+              <tr><td>DL70K-45AT</td><td>LDPE+LLDPE</td><td>30~80</td><td>70±20</td><td>Ổn định, độ bám dính tích lũy thấp</td></tr>
+              <tr><td>DL50-180AT</td><td>LDPE+LLDPE+HDPE</td><td>35~80</td><td>300±80</td><td>Ổn định, độ bám dính mạnh</td></tr>
+              <tr><td>DL60-450AT</td><td>LDPE+LLDPE+HDPE</td><td>50~150</td><td>400±100</td><td>Trọng lượng phủ cao, bám rất mạnh</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -548,6 +685,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pp-film.png" alt="PP Protective Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL50-80APH</td><td>LDPE+PP</td><td>40~80</td><td>40±15</td><td>80°C/30ph, LGP</td></tr>
+              <tr><td>DL50-300APW</td><td>CPP</td><td>40~80</td><td>280±80</td><td>90°C/30ph, tấm nhựa phun bóng</td></tr>
+              <tr><td>DL60-380APC</td><td>Clear CPP</td><td>40~80</td><td>350±100</td><td>90°C/30ph, kính quang học</td></tr>
+              <tr><td>DL45-80APO</td><td>CPO</td><td>40~80</td><td>20±8</td><td>90°C/30ph, tấm nhựa cứng</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -566,6 +721,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-clear-lowtack.png" alt="Clear Low-Tack" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Nền</th><th>Lớp Keo</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL25-V01AG</td><td>PE</td><td>POE</td><td>25±4</td><td>0-1</td><td>Bảo vệ mạ gương, PMMA, PC, etc.</td></tr>
+              <tr><td>DL50-V01AG</td><td>PE</td><td>POE</td><td>50±4</td><td>0-1</td><td>Chuyển giao, bảo vệ sau in</td></tr>
+              <tr><td>DL50-V02AG</td><td>PE</td><td>POE</td><td>50±4</td><td>0-1</td><td>Độ hấp phụ tốt, ít gel</td></tr>
+              <tr><td>DL50-V02AZ</td><td>PE</td><td>POE</td><td>50±4</td><td>0-1</td><td>Không Si, mức dyne ≥36, chịu 70-80°C</td></tr>
+              <tr><td>DL70-V03AG</td><td>PE</td><td>POE</td><td>70±4</td><td>1-2</td><td>Độ bám dính tích lũy tối thiểu</td></tr>
+              <tr><td>DL50-V05AG</td><td>PE</td><td>POE</td><td>50±4</td><td>2-3</td><td>Lớp mềm, hấp phụ tốt hơn</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -584,6 +759,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-clear-hightack.png" alt="Clear High-Tack" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Nền</th><th>Lớp Keo</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL35-V30AG</td><td>PE</td><td>Modified SEBS</td><td>35±4</td><td>2-4</td><td>Chịu nhiệt, hấp phụ tốt</td></tr>
+              <tr><td>DL50-V300CG</td><td>PE</td><td>Modified SEBS</td><td>50±4</td><td>100-300</td><td>Tích lũy thấp, có thể dập</td></tr>
+              <tr><td>DL50-V600AG</td><td>PE</td><td>Modified SEBS</td><td>50±4</td><td>400-600</td><td>Độ bám cao, bề mặt thô tốt</td></tr>
+              <tr><td>DL80-V800AG</td><td>PE</td><td>Modified SEBS</td><td>80±4</td><td>600-1000</td><td>Độ bám cao hơn, bề mặt UV</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -602,6 +795,25 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-lowtack.png" alt="Matte Low-Tack" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Nền</th><th>Lớp Keo</th><th>Độ Mờ (%)</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL25-V04AGF</td><td>PE</td><td>POE</td><td>50%</td><td>25±4</td><td>2-3</td></tr>
+              <tr><td>DL30-V02AGF</td><td>PE+PP</td><td>POE</td><td>30%</td><td>30±4</td><td>1-2</td></tr>
+              <tr><td>DL50-V03AGH</td><td>PE+PP</td><td>POE</td><td>10%</td><td>50±4</td><td>0-1</td></tr>
+              <tr><td>DL60-V02GGF</td><td>PE+PP</td><td>POE</td><td>30%</td><td>60±4</td><td>1-2</td></tr>
+              <tr><td>DL70-V05AGH</td><td>PE+PP</td><td>POE</td><td>10%</td><td>70±4</td><td>3-4</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -620,6 +832,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-midtack.png" alt="Matte Medium-Tack" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Nền</th><th>Lớp Keo</th><th>Độ Mờ (%)</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL25K-V30AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>50%</td><td>25±4</td><td>5±2</td></tr>
+              <tr><td>DL40-V04AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>4±2</td></tr>
+              <tr><td>DL40-V08AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>6±2</td></tr>
+              <tr><td>DL40-V15AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>15±5</td></tr>
+              <tr><td>DL40-V150AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>20±10</td></tr>
+              <tr><td>DL60K-V10AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>10%</td><td>60±4</td><td>10±5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -638,6 +870,25 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-hightack.png" alt="Matte High-Tack" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Nền</th><th>Lớp Keo</th><th>Độ Mờ (%)</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DL40-V200AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>200±100</td></tr>
+              <tr><td>DL40-V650AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>400±250</td></tr>
+              <tr><td>DL60-V100AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>80%</td><td>60±4</td><td>100±50</td></tr>
+              <tr><td>DL60-V400AGF</td><td>PE+PP</td><td>Modified SEBS</td><td>30%</td><td>40±4</td><td>400±150</td></tr>
+              <tr><td>DL70K-V300GGH</td><td>PE+PP</td><td>Modified SEBS</td><td>80%</td><td>70±4</td><td>100±50</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -656,6 +907,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-acrylic.png" alt="PET Acrylic" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Keo</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TA40A1-10P</td><td>Acrylic</td><td>43</td><td>3±1</td><td>Độ bám ổn định, lamination tốt</td></tr>
+              <tr><td>TA25A2-11D</td><td>Acrylic</td><td>30</td><td>6±2</td><td>Không bụi, die-cutting IML/IMD</td></tr>
+              <tr><td>TA38A44-11K2</td><td>Acrylic</td><td>50</td><td>3±2</td><td>Kháng tĩnh điện, bảo vệ LED/ITO</td></tr>
+              <tr><td>TA50A44-18T</td><td>Acrylic</td><td>60</td><td>20±10</td><td>Chịu nhiệt, không để lại keo</td></tr>
+              <tr><td>TA75A47-31</td><td>Acrylic</td><td>95</td><td>200±100</td><td>Độ bám đầu cao, thấm ướt tốt</td></tr>
+              <tr><td>TA50A46-43U</td><td>Acrylic</td><td>65</td><td>1500±300</td><td>UV dicing tape, xử lý wafer</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -674,6 +945,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-silicone.png" alt="PET Silicone" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Keo</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TS50A2-10W</td><td>Silicone</td><td>55</td><td>2±1</td><td>Silicone lưới, backing, phế liệu</td></tr>
+              <tr><td>TS50A2-09</td><td>Silicone</td><td>55</td><td>2±1</td><td>Silicone phẳng, ổn định, thoát khí tốt</td></tr>
+              <tr><td>TS50A24-12</td><td>Silicone</td><td>60</td><td>6±2</td><td>Độ bám ổn định, thoát khí tốt</td></tr>
+              <tr><td>TS75A44N-21</td><td>Silicone</td><td>85</td><td>35±5</td><td>Chịu nhiệt cao, độ trồi thấp</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -692,6 +981,22 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-pu.png" alt="PET PU Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Lớp Keo</th><th>Tổng Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TU50T44-04K2</td><td>PU Adhesive</td><td>30</td><td>0-1</td><td>Kháng thời tiết tốt, ít để lại keo</td></tr>
+              <tr><td>TU50A44-09K2</td><td>PU Adhesive</td><td>50</td><td>2±1</td><td>Kháng thời tiết, thoát khí nhanh</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -710,6 +1015,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-doubletape.png" alt="Double-Sided Tape" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DA35ET-N</td><td>PET</td><td>Acrylic</td><td>3μm</td><td>~400</td><td>Cực mỏng, có thể trong/đen</td></tr>
+              <tr><td>DA57ET</td><td>PET</td><td>Acrylic</td><td>5μm</td><td>~700</td><td>Cực mỏng, có thể trong/đen</td></tr>
+              <tr><td>DA78ET</td><td>PET</td><td>Acrylic</td><td>7μm</td><td>~700</td><td>Cực mỏng, có thể trong/đen</td></tr>
+              <tr><td>DA101KT</td><td>PET</td><td>Acrylic</td><td>10~30μm</td><td>~1000</td><td>Đa độ dày, trong/đen</td></tr>
+              <tr><td>DA303KT</td><td>PET</td><td>Acrylic</td><td>30~100μm</td><td>~1500</td><td>Đa độ dày, trong/đen</td></tr>
+              <tr><td>DA0CA4K</td><td>Substrate-free</td><td>Acrylic</td><td>50~175μm</td><td>~2000</td><td>Không nền, OCA độ trong cao</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -728,6 +1053,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-lightshielding.png" alt="Light-Shielding Tape" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Lực Bóc (gf/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DA603KZ</td><td>PET</td><td>Acrylic</td><td>60μm</td><td>~1500</td><td>Độ bám cực cao, chịu nhiệt, die-cut tốt</td></tr>
+              <tr><td>DA6014KZ</td><td>PET</td><td>Acrylic</td><td>60μm</td><td>~1500</td><td>Hai mặt khác nhau, chịu nhiệt, die-cut</td></tr>
+              <tr><td>SA301KZ</td><td>PET</td><td>Acrylic</td><td>30μm</td><td>~1000</td><td>Chịu nhiệt, die-cut tốt</td></tr>
+              <tr><td>DA603KZW</td><td>PET</td><td>Acrylic</td><td>60μm</td><td>~1500</td><td>Hai mặt đen/trắng, phản xạ cao</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -746,6 +1089,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-shatterproof.png" alt="Shatterproof Film" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Độ Cứng</th><th>Độ Truyền (%)</th><th>Độ Mờ (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>SPF-35T</td><td>PET</td><td>OCA 25μm</td><td>50μm</td><td>HB</td><td>≥90</td><td>≤2</td></tr>
+              <tr><td>SPF-35HF</td><td>PET</td><td>OCA 25μm</td><td>50μm</td><td>3H</td><td>≥90</td><td>≤1</td></tr>
+              <tr><td>DL-T125HC</td><td>PET</td><td>OCA 25μm</td><td>125μm</td><td>3H</td><td>≥90</td><td>≤1</td></tr>
+              <tr><td>DL-T125AG7</td><td>PET</td><td>OCA 25μm</td><td>125μm</td><td>3H</td><td>≥90</td><td>≤1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -764,6 +1125,23 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-termination-tape.png" alt="Termination Tape" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Lực Bóc (N/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>LA16D-600CL</td><td>PET</td><td>Acrylic</td><td>26±3</td><td>5.5±2.75</td><td>Kháng điện ly tốt, cách điện</td></tr>
+              <tr><td>LA25D-800CL</td><td>PET</td><td>Acrylic</td><td>50±5</td><td>5.5±2.75</td><td>Kháng điện ly tốt, cách điện</td></tr>
+              <tr><td>TA50D-1200CL</td><td>PET</td><td>Acrylic</td><td>100±10</td><td>8±3</td><td>Kháng điện ly tốt, cách điện</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -782,6 +1160,23 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-laser-engraved.png" alt="Laser-Engraved Tape" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Lực Bóc (N/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Laser Blue</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>~5</td><td>Mã QR định danh duy nhất</td></tr>
+              <tr><td>Laser Green</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>~5</td><td>Mã QR định danh duy nhất</td></tr>
+              <tr><td>Laser Blue (Power)</td><td>PET</td><td>Acrylic</td><td>26±3</td><td>5.5±2.75</td><td>Cho pin năng lượng cao</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -800,6 +1195,22 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-inkjet-tape.png" alt="Inkjet-Printed Tape" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Lực Bóc (N/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Inkjet Blue</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>~5</td><td>Mã QR định danh duy nhất</td></tr>
+              <tr><td>Inkjet (Power)</td><td>PET</td><td>Acrylic</td><td>30±2</td><td>~5</td><td>Cho pin năng lượng cao</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -818,6 +1229,23 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-heat-shrink.png" alt="Heat Shrink Tubing" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Độ Dày (mm)</th><th>Độ Rộng (mm)</th><th>Mặt Phẳng (%)</th><th>Tỷ Lệ Co (Dọc/Dọc) (%)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TTG-001</td><td>0.1 <sup>+0.01,-0.03</sup></td><td>74.8±0.3</td><td>50±5</td><td>10±3</td><td>Xanh, phân hủy sinh học, chuẩn EU</td></tr>
+              <tr><td>TTD-001</td><td>0.1 <sup>+0.01,-0.03</sup></td><td>74.8±0.3</td><td>50±5</td><td>10±3</td><td>Xanh, phân hủy sinh học, chuẩn EU</td></tr>
+              <tr><td>TVD-001</td><td>0.15±0.02</td><td>260±0.5</td><td>45±5</td><td>15±5</td><td>Xanh, phân hủy sinh học, chuẩn EU</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
@@ -836,6 +1264,22 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-battery-tape.png" alt="Power Battery Tape" class="reveal"></div></div>
     </div>
+
+        <div class="prod-spec-table reveal">
+          <h4>Thông Số Kỹ Thuật</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Điển Hình</th><th>Nền</th><th>Lớp Keo</th><th>Độ Dày (mm)</th><th>Lực Bóc (N/25mm)</th><th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TA75D25-1800Z</td><td>PET</td><td>Acrylic</td><td>100±10</td><td>~15</td><td>Cấu trúc composite, độ bám cao</td></tr>
+              <tr><td>TA75D75-1800Z</td><td>PET</td><td>Acrylic</td><td>100±10</td><td>~15</td><td>Cấu trúc composite, độ bám cao</td></tr>
+            </tbody>
+          </table>
+        </div>
+
   </div>
 </section>
 
