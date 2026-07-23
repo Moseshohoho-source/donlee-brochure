@@ -22,7 +22,7 @@
   --radius: clamp(8px, 1vw, 12px);
   --content-gap: clamp(12px, 2vh, 24px);
   --slide-px: clamp(40px, 8vw, 120px);
-  --slide-py: clamp(32px, 6vh, 80px);
+  --slide-py: clamp(20px, 3vh, 48px);
 }
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { font-size: clamp(14px, 1.2vw, 18px); scroll-behavior: smooth; }
@@ -36,17 +36,19 @@ body {
 }
 
 /* === Slides Container === */
-.slides { height: 100vh; overflow-y: scroll; scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.slides { height: auto; overflow-y: auto; }
 .slides::-webkit-scrollbar { width: 6px; }
 .slides::-webkit-scrollbar-track { background: var(--bg); }
 .slides::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
 
+/* Slide 1-5: normal scrolling (content can exceed 100vh) */
 .slide {
-  min-height: 100vh; scroll-snap-align: start;
+  min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
   padding: var(--slide-py) var(--slide-px);
   position: relative; overflow: hidden;
 }
+
 
 /* === Background Elements === */
 .bg-grid {
@@ -239,27 +241,19 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .contact-page { text-align: center; }
 .contact-page h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 8px; }
 .contact-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 32px);
+  display: grid; grid-template-columns: minmax(280px, 560px); justify-content: center;
+  gap: clamp(16px, 2.5vw, 32px);
   margin-top: clamp(24px, 4vh, 48px); text-align: left; max-width: 1100px;
   margin-left: auto; margin-right: auto;
 }
 .contact-card {
   background: var(--bg-card); border: 1px solid var(--border-subtle);
-  border-radius: var(--radius); overflow: hidden;
+  border-radius: var(--radius);
   padding: clamp(16px, 2vw, 28px);
 }
 .contact-card h3 {
   font-size: clamp(0.85rem, 1.1vw, 1rem); color: var(--accent);
   margin-bottom: clamp(12px, 1.5vh, 16px); font-weight: 600;
-}
-.contact-card.map-card { padding: 0; }
-.contact-card.map-card h3 {
-  padding: clamp(12px, 1.5vw, 20px) clamp(16px, 2vw, 28px) 0;
-  margin-bottom: 0;
-}
-.contact-map-iframe {
-  width: 100%; height: clamp(260px, 38vh, 380px); border: 0;
-  display: block;
 }
 .contact-info-grid {
   display: grid; gap: clamp(10px, 1.5vh, 16px);
@@ -273,7 +267,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   min-width: clamp(20px, 2vw, 28px); margin-top: 1px;
 }
 .form-placeholder {
-  margin-top: clamp(20px, 3vh, 32px); max-width: 1100px;
+  margin-top: clamp(20px, 3vh, 32px); max-width: 600px;
   margin-left: auto; margin-right: auto; text-align: left;
 }
 .form-placeholder .contact-card {
@@ -284,21 +278,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 .form-placeholder .contact-card p {
   font-size: clamp(0.8rem, 1vw, 0.95rem); color: var(--text-dim);
 }
-@media (max-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-map-iframe { height: 220px; }
-}
 
-/* === Navigation Dots === */
-.nav-dots {
-  position: fixed; right: clamp(12px, 2vw, 24px); top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 6px; z-index: 100;
-}
-.nav-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim);
-  cursor: pointer; transition: all 0.3s; opacity: 0.4;
-}
-.nav-dot:hover, .nav-dot.active { opacity: 1; background: var(--accent); }
 
 /* === Animations === */
 @keyframes fadeUp {
@@ -319,11 +299,58 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .prod-features { grid-template-columns: 1fr; }
 }
+
+/* === Product Spec Tables === */
+.prod-spec-table {
+  margin-top: clamp(12px, 2vh, 20px);
+  width: 100%;
+  overflow-x: auto;
+}
+.prod-spec-table h4 {
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.prod-spec-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.65rem, 0.85vw, 0.8rem);
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.prod-spec-table th {
+  background: var(--accent);
+  color: white;
+  padding: clamp(4px, 0.5vw, 8px) clamp(6px, 0.8vw, 12px);
+  text-align: left;
+  font-weight: 600;
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+  white-space: nowrap;
+}
+.prod-spec-table td {
+  padding: clamp(4px, 0.5vw, 8px) clamp(6px, 0.8vw, 12px);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+  white-space: nowrap;
+}
+.prod-spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.prod-spec-table tbody tr:hover {
+  background: var(--accent-glow);
+}
+@media (max-width: 768px) {
+  .prod-spec-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prod-spec-table table { min-width: 680px; }
+  .prod-spec-table td { white-space: normal; min-width: 80px; }
+  .prod-spec-table td:first-child { white-space: nowrap; }
+}
 </style>
 </head>
 <body>
-
-<div class="nav-dots" id="navDots"></div>
 
 <div class="slides" id="slidesContainer">
 
@@ -340,7 +367,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
     <h1 class="reveal">Film &amp; Tape Material<br>Professional Supplier</h1>
     <p class="tagline reveal">Surface Protection Films &amp; Functional Tapes for Smart Displays, New Energy, Medical &amp; Beyond</p>
     <div style="margin-top:clamp(24px,4vh,48px);font-size:clamp(0.7rem,0.9vw,0.8rem);color:var(--text-dim)" class="reveal">
-      Email: moses@dong-li.cn &nbsp;|&nbsp; Tel: +86 757 2981 8846 &nbsp;|&nbsp; Cell/Wechat: +86 139 2283 4808
+      Email: moses@dong-li.cn &nbsp;|&nbsp; Tel: +86 757 2981 8846 &nbsp;|&nbsp; Cell/WeChat: +86 139 2283 4808
     </div>
   </div>
 </section>
@@ -417,13 +444,13 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       <div class="timeline-item"><div class="timeline-year">2013</div><div class="timeline-text">Shenzhen branch; +2 coating lines; ISO 9001 &amp; 14001 certified</div></div>
       <div class="timeline-item"><div class="timeline-year">2014</div><div class="timeline-text">+2 co-extrusion lines; capital increase; LGP high-temp film developed</div></div>
       <div class="timeline-item"><div class="timeline-year">2015</div><div class="timeline-text">Kunshan branch; +4 coating +3 blown lines; BEF &amp; polarizer films</div></div>
-      <div class="timeline-item"><div class="timeline-year">2016</div><div class="timeline-text">National High-Tech certified; Shunde &amp; Foshan R&D center; Li-ion battery films</div></div>
-      <div class="timeline-item"><div class="timeline-year">2017</div><div class="timeline-text">Foshan Enterprise Tech Center; Guangdong Optical Film R&D Center</div></div>
+      <div class="timeline-item"><div class="timeline-year">2016</div><div class="timeline-text">National High-Tech Enterprise certification; Shunde &amp; Foshan R&amp;D Centers; Li-ion battery film</div></div>
+      <div class="timeline-item"><div class="timeline-year">2017</div><div class="timeline-text">Foshan Enterprise Technology Center; Guangdong Optical Film R&amp;D Center</div></div>
       <div class="timeline-item"><div class="timeline-year">2018</div><div class="timeline-text">Vietnam subsidiary; battery film mass production; +1 five-layer co-ex line; PE film: Guangdong Famous Brand</div></div>
       <div class="timeline-item"><div class="timeline-year">2019</div><div class="timeline-text">+1 coating +2 co-ex lines; National IP Advantage; Guangdong Provincial Tech Center; High-Tech re-certified</div></div>
       <div class="timeline-item"><div class="timeline-year">2021</div><div class="timeline-text">HQ base completed; +6 coating lines; +2 high-end production lines</div></div>
       <div class="timeline-item"><div class="timeline-year">2022</div><div class="timeline-text">HQ relocation; Innovative SME; High-Tech 2nd re-cert; 3 provincial high-quality products; SRDI certified; IATF 16949</div></div>
-      <div class="timeline-item"><div class="timeline-year">2023</div><div class="timeline-text">High-Performance Materials R&D HQ; 4 invention patents; AEO Advanced Certified Enterprise</div></div>
+      <div class="timeline-item"><div class="timeline-year">2023</div><div class="timeline-text">High-Performance Materials R&amp;D HQ; 4 invention patents; AEO Advanced Certified Enterprise</div></div>
       <div class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-text">4 invention patents; 3 new high-quality product certifications</div></div>
     </div>
   </div>
@@ -480,6 +507,52 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-coated.png" alt="PE Coated Electronic Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Thickness<br/>(μm)</th>
+<th>Peel Strength<br/>(gf/25mm)</th>
+<th>Features</th>
+<th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Model">DL50-05AP</td>
+<td data-label="Thickness">35–100</td>
+<td data-label="Peel Strength">5±2</td>
+<td data-label="Features">Plastic sheet protective film</td>
+<td data-label="Recommended Application">PMMA, PC &amp; PMMA+PC composite sheets</td>
+</tr>
+<tr>
+<td data-label="Model">DL50-09AP</td>
+<td data-label="Thickness">35–80</td>
+<td data-label="Peel Strength">8±3</td>
+<td data-label="Features">Touch glass shipping protective film</td>
+<td data-label="Recommended Application">ITO Film, OGS touch panels &amp; premium electronic sheets</td>
+</tr>
+<tr>
+<td data-label="Model">DL60-08AP</td>
+<td data-label="Thickness">40–80</td>
+<td data-label="Peel Strength">7±2</td>
+<td data-label="Features">Touch glass transfer protective film</td>
+<td data-label="Recommended Application">ITO Film, OGS touch panels &amp; premium electronic sheets</td>
+</tr>
+<tr>
+<td data-label="Model">DL50-20AP</td>
+<td data-label="Thickness">40–80</td>
+<td data-label="Peel Strength">10±4</td>
+<td data-label="Features">Hard-coated plastic sheet film, no fogging, no residue</td>
+<td data-label="Recommended Application">Hard-coated PMMA, PC &amp; composite sheets</td>
+</tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -498,6 +571,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-embossed.png" alt="PE Embossed Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL45-05AW</td><td data-label="Thickness (μm)">35–80</td><td data-label="Peel Strength (gf/25mm)">7±3</td><td data-label="Remarks">Embossed adhesive pattern, easy apply and remove, minimal bubble formation</td><td data-label="Recommended Application">Light guide plate, OCA, high-gloss injection molded parts</td></tr>
+<tr><td data-label="Model">DL45-12AW</td><td data-label="Thickness (μm)">35–80</td><td data-label="Peel Strength (gf/25mm)">13±5</td><td data-label="Remarks">Embossed adhesive pattern, easy apply and remove, minimal bubble formation</td><td data-label="Recommended Application">Diffuser and other bubble-release product applications</td></tr>
+<tr><td data-label="Model">DL45-20AW</td><td data-label="Thickness (μm)">35–80</td><td data-label="Peel Strength (gf/25mm)">20±8</td><td data-label="Remarks">Embossed adhesive pattern, easy apply and remove, minimal bubble formation</td><td data-label="Recommended Application">Stainless steel, electroplated aluminum, color-coated steel sheet surface protection</td></tr>
+<tr><td data-label="Model">DL80-40AW</td><td data-label="Thickness (μm)">40–100</td><td data-label="Peel Strength (gf/25mm)">40±12</td><td data-label="Remarks">Embossed adhesive pattern, easy apply and remove, minimal bubble formation</td><td data-label="Recommended Application">Color-coated steel, die-cut carrier and waste removal</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -516,6 +607,54 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-antistatic.png" alt="PE Anti-Static Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications — Antistatic Film</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Thickness<br/>
+(μm)</th>
+<th>Peel Strength<br/>
+(gf/25mm)</th>
+<th>Remarks</th>
+<th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Model">DL45-05AWM</td>
+<td data-label="Thickness (μm)">35–80</td>
+<td data-label="Peel Strength (gf/25mm)">7±3</td>
+<td data-label="Remarks">gray anti-static mesh, Surface Resistivity 10⁵⁻⁸Ω</td>
+<td data-label="Recommended Application">Light guide plate, OCA, high-gloss injection molded parts</td>
+</tr>
+<tr>
+<td data-label="Model">DL45-12AWM</td>
+<td data-label="Thickness (μm)">35–80</td>
+<td data-label="Peel Strength (gf/25mm)">13±5</td>
+<td data-label="Remarks">gray anti-static mesh, Surface Resistivity 10⁵⁻⁸Ω</td>
+<td data-label="Recommended Application">Diffuser and other bubble-release product applications</td>
+</tr>
+<tr>
+<td data-label="Model">DL45-12APM</td>
+<td data-label="Thickness (μm)">35–100</td>
+<td data-label="Peel Strength (gf/25mm)">9±3</td>
+<td data-label="Remarks">gray anti-static smooth, Surface Resistivity 10⁵⁻¹⁰Ω</td>
+<td data-label="Recommended Application">ITO Film、OGS touch panels, and premium electronic Sheet</td>
+</tr>
+<tr>
+<td data-label="Model">DL50-05APK</td>
+<td data-label="Thickness (μm)">35–100</td>
+<td data-label="Peel Strength (gf/25mm)">5±2</td>
+<td data-label="Remarks">transparent anti-static smooth, Surface Resistivity 10⁹⁻¹¹Ω</td>
+<td data-label="Recommended Application">Touch panels with various process treatments</td>
+</tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -534,6 +673,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-appliance-panel.png" alt="Appliance Panel Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL50-35DXQ</td><td data-label="Substrate">LDPE+LLDPE</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">50±15</td><td data-label="Remarks">Minimal adhesion build-up</td><td data-label="Recommended Application">Stainless steel matte sheet industry</td></tr>
+<tr><td data-label="Model">DL50-60AXQ</td><td data-label="Substrate">LDPE+LLDPE</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">120±50</td><td data-label="Remarks">Good adhesion</td><td data-label="Recommended Application">High-gloss color-coated sheet</td></tr>
+<tr><td data-label="Model">DL50-150AXQ</td><td data-label="Substrate">LDPE+LLDPE</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">250±70</td><td data-label="Remarks">Stable adhesion and performance</td><td data-label="Recommended Application">Fine matte color-coated sheet</td></tr>
+<tr><td data-label="Model">DL50-380AXQ</td><td data-label="Substrate">LDPE+LLDPE</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">400±120</td><td data-label="Remarks">High coating weight, strong adhesion</td><td data-label="Recommended Application">Spray-coated and other rough sheets</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -552,6 +709,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pe-waterbased.png" alt="PE Water-Based Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL45-45AT</td><td data-label="Substrate">LDPE+LLDPE</td><td data-label="Thickness (μm)">30–80</td><td data-label="Peel Strength (gf/25mm)">50±15</td><td data-label="Remarks">Excellent cohesion, stable performance</td><td data-label="Recommended Application">Stainless steel sheet</td></tr>
+<tr><td data-label="Model">DL70K-45AT</td><td data-label="Substrate">LDPE+LLDPE</td><td data-label="Thickness (μm)">30–80</td><td data-label="Peel Strength (gf/25mm)">70±20</td><td data-label="Remarks">Stable performance, minimal adhesion build-up</td><td data-label="Recommended Application">Acrylic sheet</td></tr>
+<tr><td data-label="Model">DL50-180AT</td><td data-label="Substrate">LDPE+LLDPE+HDPE</td><td data-label="Thickness (μm)">35–80</td><td data-label="Peel Strength (gf/25mm)">300±80</td><td data-label="Remarks">Stable performance, strong adhesion</td><td data-label="Recommended Application">Skin-feel furniture wood panel</td></tr>
+<tr><td data-label="Model">DL60-450AT</td><td data-label="Substrate">LDPE+LLDPE+HDPE</td><td data-label="Thickness (μm)">50–150</td><td data-label="Peel Strength (gf/25mm)">400±100</td><td data-label="Remarks">High coating weight, strong adhesion</td><td data-label="Recommended Application">Excimer, anti-stain furniture wood panels</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -570,6 +745,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pp-film.png" alt="PP Protective Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL50-80APH</td><td data-label="Substrate">LDPE+PP</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">40±15</td><td data-label="Remarks">80℃/30min</td><td data-label="Recommended Application">Light guide plate</td></tr>
+<tr><td data-label="Model">DL50-300APW</td><td data-label="Substrate">CPP</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">280±80</td><td data-label="Remarks">90℃/30min</td><td data-label="Recommended Application">Plastic matte sheet, brightness enhancement film</td></tr>
+<tr><td data-label="Model">DL60-380APC</td><td data-label="Substrate">Transparent CPP</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">350±100</td><td data-label="Remarks">90℃/30min</td><td data-label="Recommended Application">Electronic optical glass</td></tr>
+<tr><td data-label="Model">DL45-80APO</td><td data-label="Substrate">CPO</td><td data-label="Thickness (μm)">40–80</td><td data-label="Peel Strength (gf/25mm)">20±8</td><td data-label="Remarks">90℃/30min</td><td data-label="Recommended Application">Plastic hard-coated sheet</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -588,6 +781,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-clear-lowtack.png" alt="Clear Low-Tack" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate Layer</th><th>Adhesive Layer</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL25-V01AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Total Thickness (μm)">25±4</td><td data-label="Peel Strength (gf/25mm)">0-1</td><td data-label="Remarks">Pre-plating protection, does not affect plating adhesion</td><td data-label="Recommended Application">PMMA、PCElectroplating-required sheets</td></tr>
+<tr><td data-label="Model">DL50-V01AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">0-1</td><td data-label="Remarks">Sheet transfer or post-screen-printing protection</td><td data-label="Recommended Application">PMMA、PC、PET、Standard glass sheets</td></tr>
+<tr><td data-label="Model">DL50-V02AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">0-1</td><td data-label="Remarks">Good adsorption, fewer crystal points</td><td data-label="Recommended Application">PMMA、Glass and higher appearance requirement sheets</td></tr>
+<tr><td data-label="Model">DL50-V02AZ</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">0-1</td><td data-label="Remarks">silicone-free，dyne value≥36，Heat Resistance70-80℃</td><td data-label="Recommended Application">Automotive glass, phone glass cover</td></tr>
+<tr><td data-label="Model">DL70-V03AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Total Thickness (μm)">70±4</td><td data-label="Peel Strength (gf/25mm)">1-2</td><td data-label="Remarks">Minimal adhesion build-up</td><td data-label="Recommended Application">PET、Reflector sheet protection</td></tr>
+<tr><td data-label="Model">DL50-V05AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">2-3</td><td data-label="Remarks">Softer adhesive layer, better adsorption</td><td data-label="Recommended Application">Optical glass, PMMA sheets</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -606,6 +819,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-clear-hightack.png" alt="Clear High-Tack" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate Layer</th><th>Adhesive Layer</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL35-V30AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Total Thickness (μm)">35±4</td><td data-label="Peel Strength (gf/25mm)">2-4</td><td data-label="Remarks">High temperature resistant, good adsorption</td><td data-label="Recommended Application">PVC、PMMA、PETHigh-temperature and glossy high-tack sheets</td></tr>
+<tr><td data-label="Model">DL50-V300CG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">100-300</td><td data-label="Remarks">Minimal adhesion build-up, stampable</td><td data-label="Recommended Application">Brushed or glossy stainless steel sheets</td></tr>
+<tr><td data-label="Model">DL50-V600AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">400-600</td><td data-label="Remarks">High tack, good conformability to rough surfaces</td><td data-label="Recommended Application">Color-coated or surface-textured sheet materials</td></tr>
+<tr><td data-label="Model">DL80-V800AG</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Total Thickness (μm)">80±4</td><td data-label="Peel Strength (gf/25mm)">600-1000</td><td data-label="Remarks">Higher tack, specifically for UV transfer printing surfaces</td><td data-label="Recommended Application">Appliance glass panels, stainless steel coarse matte panels</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -624,6 +855,25 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-lowtack.png" alt="Matte Low-Tack" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate Layer</th><th>Adhesive Layer</th><th>Haze</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL25-V04AGF</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">POE</td><td data-label="Haze">50%</td><td data-label="Total Thickness (μm)">25±4</td><td data-label="Peel Strength (gf/25mm)">2-3</td><td data-label="Remarks">Higher haze, withstands 50°C</td><td data-label="Recommended Application">Standard PMMA commercial sheets, sheet backing applications</td></tr>
+<tr><td data-label="Model">DL30-V02AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">POE</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">30±4</td><td data-label="Peel Strength (gf/25mm)">1-2</td><td data-label="Remarks">Withstands 200°C, dyne value ≥36</td><td data-label="Recommended Application">Substrate glass protection, post-plating composite panel protection</td></tr>
+<tr><td data-label="Model">DL50-V03AGH</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">POE</td><td data-label="Haze">10%</td><td data-label="Total Thickness (μm)">50±4</td><td data-label="Peel Strength (gf/25mm)">0-1</td><td data-label="Remarks">Withstands 70°C without wrinkling, no leaching</td><td data-label="Recommended Application">PMMA hardened sheets</td></tr>
+<tr><td data-label="Model">DL60-V02GGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">POE</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">60±4</td><td data-label="Peel Strength (gf/25mm)">1-2</td><td data-label="Remarks">Soft adhesive with excellent re-lamination, can replace some cast films</td><td data-label="Recommended Application">Display-grade PMMA light guide plates</td></tr>
+<tr><td data-label="Model">DL70-V05AGH</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">POE</td><td data-label="Haze">10%</td><td data-label="Total Thickness (μm)">70±4</td><td data-label="Peel Strength (gf/25mm)">3-4</td><td data-label="Remarks">Withstands 70°C without wrinkling, no leaching</td><td data-label="Recommended Application">PMMA light guide plates requiring higher adhesion</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -642,6 +892,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-midtack.png" alt="Matte Medium-Tack" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate Layer</th><th>Adhesive Layer</th><th>haze</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL25K-V30AGF</td><td data-label="Substrate Layer">PE</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">50%</td><td data-label="Total Thickness (μm)">25±4</td><td data-label="Peel Strength (gf/25mm)">5±2</td><td data-label="Remarks">Screen-printable with film on</td><td data-label="Recommended Application">PVCSheet</td></tr>
+<tr><td data-label="Model">DL40-V04AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">40±4</td><td data-label="Peel Strength (gf/25mm)">4±2</td><td data-label="Remarks">coatingProcesslamination，Heat Resistance70℃</td><td data-label="Recommended Application">PC/PMMAComposite Sheetprocess protection</td></tr>
+<tr><td data-label="Model">DL40-V08AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">40±4</td><td data-label="Peel Strength (gf/25mm)">6±2</td><td data-label="Remarks">coatingProcesslamination，Heat Resistance70℃</td><td data-label="Recommended Application">PC/PMMAComposite Sheetprocess protection</td></tr>
+<tr><td data-label="Model">DL40-V15AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">40±4</td><td data-label="Peel Strength (gf/25mm)">15±5</td><td data-label="Remarks">Transfer print surface process lamination, heat resistant to 70℃℃</td><td data-label="Recommended Application">PC/PMMAComposite Sheetprocess protection</td></tr>
+<tr><td data-label="Model">DL40-V150AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">40±4</td><td data-label="Peel Strength (gf/25mm)">20±10</td><td data-label="Remarks">Transfer print surface process lamination, heat resistant to 70℃℃</td><td data-label="Recommended Application">PC/PMMAComposite Sheetprocess protection</td></tr>
+<tr><td data-label="Model">DL60K-V10AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">≥10%</td><td data-label="Total Thickness (μm)">60±4</td><td data-label="Peel Strength (gf/25mm)">10±5</td><td data-label="Remarks">Suitable for cold lamination, laser-cut compatible</td><td data-label="Recommended Application">PMMACast sheet, PMMA/PS extruded sheet</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -660,6 +930,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-matte-hightack.png" alt="Matte High-Tack" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate Layer</th><th>Adhesive Layer</th><th>haze</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DL40-V200AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">40±4</td><td data-label="Peel Strength (gf/25mm)">200±100</td><td data-label="Remarks">Conformable to matte surface sheets</td><td data-label="Recommended Application">Matte surface phone back cover protection</td></tr>
+<tr><td data-label="Model">DL40-V650AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">≥30%</td><td data-label="Total Thickness (μm)">40±4</td><td data-label="Peel Strength (gf/25mm)">400±250</td><td data-label="Remarks">Conformable to skin-feel surface sheets</td><td data-label="Recommended Application">Skin-feel surface wood panel</td></tr>
+<tr><td data-label="Model">DL60-V100AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">80%</td><td data-label="Total Thickness (μm)">60±4</td><td data-label="Peel Strength (gf/25mm)">100±50</td><td data-label="Remarks">Structural surface protection, easy removal after hot pressing, strict crystal point control</td><td data-label="Recommended Application">PMMALight guide plate structural surface</td></tr>
+<tr><td data-label="Model">DL40-V400AGE</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">30%</td><td data-label="Total Thickness (μm)">40±4 / 50±4</td><td data-label="Peel Strength (gf/25mm)">400±150</td><td data-label="Remarks">High initial tack for easy lamination, low unwind force</td><td data-label="Recommended Application">Diffuser and brightness enhancement film protection</td></tr>
+<tr><td data-label="Model">DL35-V200AGE</td><td data-label="Substrate Layer">—</td><td data-label="Adhesive Layer">—</td><td data-label="Haze">—</td><td data-label="Total Thickness (μm)">35±4</td><td data-label="Peel Strength (gf/25mm)">200±100</td><td data-label="Remarks">—</td><td data-label="Recommended Application">—</td></tr>
+<tr><td data-label="Model">DL70K-V300GGH</td><td data-label="Substrate Layer">PE+PP</td><td data-label="Adhesive Layer">Modified SEBS</td><td data-label="Haze">80%</td><td data-label="Total Thickness (μm)">70±4</td><td data-label="Peel Strength (gf/25mm)">100±50</td><td data-label="Remarks">General lighting grade light guide plate</td><td data-label="Recommended Application">PMMALight guide plate structural surface</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -678,6 +968,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-acrylic.png" alt="PET Acrylic" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">TA40A1-10P</td><td data-label="Adhesive">Acrylic Adhesive</td><td data-label="Total Thickness (μm)">43</td><td data-label="Peel Strength (gf/25mm)">3±1</td><td data-label="Remarks">Stable tack, excellent lamination performance</td><td data-label="Recommended Application">Carrier and waste removal</td></tr>
+<tr><td data-label="Model">TA25A2-11D</td><td data-label="Adhesive">Acrylic Adhesive</td><td data-label="Total Thickness (μm)">30</td><td data-label="Peel Strength (gf/25mm)">6±2</td><td data-label="Remarks">Die-cut without dust generation</td><td data-label="Recommended Application">IMT/IMBIMT/IMB process various sheets/die-cut parts surface protection</td></tr>
+<tr><td data-label="Model">TA38A44-11K2</td><td data-label="Adhesive">Acrylic Adhesive</td><td data-label="Total Thickness (μm)">50</td><td data-label="Peel Strength (gf/25mm)">3±2</td><td data-label="Remarks">Anti-static protective film</td><td data-label="Recommended Application">LED、ITO、LED, ITO, optical lens surface protection</td></tr>
+<tr><td data-label="Model">TA50A44-18T</td><td data-label="Adhesive">Acrylic Adhesive</td><td data-label="Total Thickness (μm)">60</td><td data-label="Peel Strength (gf/25mm)">20±10</td><td data-label="Remarks">Heat resistant, no residue, low adhesion build-up</td><td data-label="Recommended Application">Glass screen printing or high-temperature coating process protection</td></tr>
+<tr><td data-label="Model">TA75A47-31</td><td data-label="Adhesive">Acrylic Adhesive</td><td data-label="Total Thickness (μm)">95</td><td data-label="Peel Strength (gf/25mm)">200±100</td><td data-label="Remarks">High initial tack, strong conformability</td><td data-label="Recommended Application">Leather, coarse matte, and textured panel surface protection</td></tr>
+<tr><td data-label="Model">TA50A46-43U</td><td data-label="Adhesive">Acrylic Adhesive</td><td data-label="Total Thickness (μm)">65</td><td data-label="Peel Strength (gf/25mm)">1500±300</td><td data-label="Remarks">UVUV-release film</td><td data-label="Recommended Application">Semiconductor wafer processing protection</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -696,6 +1006,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-silicone.png" alt="PET Silicone" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">TS50A2-10W</td><td data-label="Adhesive">Silicone</td><td data-label="Total Thickness (μm)">55</td><td data-label="Peel Strength (gf/25mm)">2±1</td><td data-label="Remarks">Mesh silicone</td><td data-label="Recommended Application">Carrier, waste removal, film material surface protection</td></tr>
+<tr><td data-label="Model">TS50A2-09</td><td data-label="Adhesive">Silicone</td><td data-label="Total Thickness (μm)">55</td><td data-label="Peel Strength (gf/25mm)">2±1</td><td data-label="Remarks">Smooth silicone, stable tack, excellent air release</td><td data-label="Recommended Application">Carrier, waste removal, film material surface protection</td></tr>
+<tr><td data-label="Model">TS50A24-12</td><td data-label="Adhesive">Silicone</td><td data-label="Total Thickness (μm)">60</td><td data-label="Peel Strength (gf/25mm)">6±2</td><td data-label="Remarks">Stable tack, excellent air release</td><td data-label="Recommended Application">Glass, foam, diffuser sheet surface protection</td></tr>
+<tr><td data-label="Model">TS75A44N-21</td><td data-label="Adhesive">Silicone</td><td data-label="Total Thickness (μm)">85</td><td data-label="Peel Strength (gf/25mm)">35±5</td><td data-label="Remarks">Heat resistant, low adhesion build-up</td><td data-label="Recommended Application">Glass, high-temperature process protection</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -714,6 +1042,22 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-pet-pu.png" alt="PET PU Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">TU50T44-04K2</td><td data-label="Adhesive">PUPU Adhesive</td><td data-label="Total Thickness (μm)">30</td><td data-label="Peel Strength (gf/25mm)">0-1</td><td data-label="Remarks">Excellent weather resistance, low residue</td><td data-label="Recommended Application">ITO、UDGGlass, cover glass, or automotive glass front/back protection</td></tr>
+<tr><td data-label="Model">TU50A44-09K2</td><td data-label="Adhesive">PUPU Adhesive</td><td data-label="Total Thickness (μm)">50</td><td data-label="Peel Strength (gf/25mm)">2±1</td><td data-label="Remarks">Excellent weather resistance, fast air release</td><td data-label="Recommended Application">Cover glass or automotive glass front protection</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -732,6 +1076,26 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-doubletape.png" alt="Double-Sided Tape" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Adhesive</th><th>Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DA35ET-N</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">3</td><td data-label="Peel Strength (gf/25mm)">&gt;400</td><td data-label="Remarks">Ultra-thin series, transparent/black available</td><td data-label="Recommended Application">Nanocrystalline and ferrite magnetic sheet fixing and bonding</td></tr>
+<tr><td data-label="Model">DA57ET</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">5</td><td data-label="Peel Strength (gf/25mm)">&gt;700</td><td data-label="Remarks">Ultra-thin series, transparent/black available</td><td data-label="Recommended Application">Nanocrystalline and ferrite magnetic sheet fixing and bonding</td></tr>
+<tr><td data-label="Model">DA78ET</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">7</td><td data-label="Peel Strength (gf/25mm)">&gt;700</td><td data-label="Remarks">Ultra-thin series, transparent/black available</td><td data-label="Recommended Application">Nanocrystalline and ferrite magnetic sheet fixing and bonding</td></tr>
+<tr><td data-label="Model">DA101KT</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">10~30</td><td data-label="Peel Strength (gf/25mm)">&gt;1000</td><td data-label="Remarks">Multiple thicknesses, transparent/black available</td><td data-label="Recommended Application">Mobile, tablet, appliance fixing and bonding</td></tr>
+<tr><td data-label="Model">DA303KT</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">30~100</td><td data-label="Peel Strength (gf/25mm)">&gt;1500</td><td data-label="Remarks">Multiple thicknesses, transparent/black available</td><td data-label="Recommended Application">Fixing micro LCD backlight sources for mobile devices</td></tr>
+<tr><td data-label="Model">DAOCA4K</td><td data-label="Substrate">Substrate-Free</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">50~175</td><td data-label="Peel Strength (gf/25mm)">&gt;2000</td><td data-label="Remarks">Substrate-free high-transparency optical adhesive</td><td data-label="Recommended Application">Mobile, tablet, and appliance product bonding applications</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -750,6 +1114,24 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-lightshielding.png" alt="Light-Shielding Tape" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Adhesive</th><th>Thickness<br/>(μm)</th><th>Peel Strength<br/>(gf/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">DA603KZ</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">60</td><td data-label="Peel Strength (gf/25mm)">&gt;1500</td><td data-label="Remarks">Ultra-high tack, heat resistant, excellent die-cutting</td><td data-label="Recommended Application">Prevent light leakage from LCD/BLU films and secure</td></tr>
+<tr><td data-label="Model">DA6014KZ</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">60</td><td data-label="Peel Strength (gf/25mm)">Side A &gt;2000/Side B &gt;1000</td><td data-label="Remarks">Differential double-sided light shielding, ultra-high tack</td><td data-label="Recommended Application">Prevent light leakage from LCD/BLU films and secure with reworkability</td></tr>
+<tr><td data-label="Model">SA301KZ</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">30</td><td data-label="Peel Strength (gf/25mm)">&gt;1000</td><td data-label="Remarks">Single-side light shielding, heat resistant, excellent die-cutting</td><td data-label="Recommended Application">Prevent light leakage from LCD/BLU films and secure</td></tr>
+<tr><td data-label="Model">DA603KZW</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Thickness (μm)">60</td><td data-label="Peel Strength (gf/25mm)">&gt;1500</td><td data-label="Remarks">Black/white double-sided light shielding, high reflectivity</td><td data-label="Recommended Application">Prevent light leakage/reflection from LCD/BLU films and secure</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -768,6 +1150,77 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-shatterproof.png" alt="Shatterproof Film" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Substrate<br/>(μm)</th>
+<th>Adhesive Layer<br/>(μm)</th>
+<th>Hardness</th>
+<th>Peel Strength<br/>(N/25mm)</th>
+<th>Transmittance</th>
+<th>Haze<br/>(%)</th>
+<th>Special Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Model">SPF-35T</td>
+<td data-label="Substrate">50</td>
+<td data-label="Adhesive Layer">25</td>
+<td data-label="Hardness">HB</td>
+<td data-label="Peel Strength">≥ 1500</td>
+<td data-label="Transmittance">≥ 90%</td>
+<td data-label="Haze">≤ 2</td>
+<td data-label="Remarks">Printable / electroplatable / UV transfer printable</td>
+</tr>
+<tr>
+<td data-label="Model">SPF-35HF</td>
+<td data-label="Substrate">50</td>
+<td data-label="Adhesive Layer">25</td>
+<td data-label="Hardness">3H</td>
+<td data-label="Peel Strength">≥ 1500</td>
+<td data-label="Transmittance">≥ 90%</td>
+<td data-label="Haze">≤ 1</td>
+<td data-label="Remarks">High hardness · Anti-fingerprint (water contact angle ≥ 110°)</td>
+</tr>
+<tr>
+<td data-label="Model">DL-T125HC</td>
+<td data-label="Substrate">100</td>
+<td data-label="Adhesive Layer">25</td>
+<td data-label="Hardness">3H</td>
+<td data-label="Peel Strength">≥ 1500</td>
+<td data-label="Transmittance">≥ 90%</td>
+<td data-label="Haze">≤ 1</td>
+<td data-label="Remarks">Thick substrate · Anti-fingerprint (water contact angle ≥ 110°)</td>
+</tr>
+<tr>
+<td data-label="Model">DL-T125AG7</td>
+<td data-label="Substrate">125</td>
+<td data-label="Adhesive Layer">25</td>
+<td data-label="Hardness">3H</td>
+<td data-label="Peel Strength">≥ 1500</td>
+<td data-label="Transmittance">≥ 90%</td>
+<td data-label="Haze">7</td>
+<td data-label="Remarks">Anti-glare AG (optional 7% / 15% / 20% haze levels)</td>
+</tr>
+<tr>
+<td data-label="Model">DL-F80AGAR</td>
+<td data-label="Substrate">80</td>
+<td data-label="Adhesive Layer">25</td>
+<td data-label="Hardness">3H</td>
+<td data-label="Peel Strength">≥ 1500</td>
+<td data-label="Transmittance">≥ 94%</td>
+<td data-label="Haze">8</td>
+<td data-label="Remarks">High transmittance · Anti-reflective AR</td>
+</tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -786,6 +1239,25 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-termination-tape.png" alt="Termination Tape" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(N/25mm)</th><th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">LA20D-500CL(Termination)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">30±3</td><td data-label="Peel Strength (N/25mm)">≥5</td><td data-label="Remarks">Electrolyte resistant, high adhesion, superior electrical/insulation, laser-engravable QR code</td></tr>
+<tr><td data-label="Model">LA20G-500CL(Termination)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">30±3</td><td data-label="Peel Strength (N/25mm)">≥5</td><td data-label="Remarks">Electrolyte resistant, high adhesion, superior electrical/insulation, laser-engravable QR code</td></tr>
+<tr><td data-label="Model">LA16D-600CL</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">26±3</td><td data-label="Peel Strength (N/25mm)">5.5±2.75</td><td data-label="Remarks">Electrolyte resistant, high adhesion, superior electrical/insulation performance</td></tr>
+<tr><td data-label="Model">LA25D-800CL</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">50±5</td><td data-label="Peel Strength (N/25mm)">≥5</td><td data-label="Remarks">Electrolyte resistant, high adhesion, superior electrical/insulation performance</td></tr>
+<tr><td data-label="Model">TA50D-1200CL</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">100±10</td><td data-label="Peel Strength (N/25mm)">≥8</td><td data-label="Remarks">Electrolyte resistant, high adhesion, superior electrical/insulation performance</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -804,6 +1276,23 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-laser-engraved.png" alt="Laser-Engraved Tape" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(N/25mm)</th><th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">LA20D-500CL(Laser-Marking)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">30±2</td><td data-label="Peel Strength (N/25mm)">≥5</td><td data-label="Remarks">Laser-marked blue tape, unique QR code</td></tr>
+<tr><td data-label="Model">LA20G-500CL(Laser-Marking)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">30±2</td><td data-label="Peel Strength (N/25mm)">≥5</td><td data-label="Remarks">Laser-marked green tape, unique QR code</td></tr>
+<tr><td data-label="Model">LA16D-600CL(Laser-Marking)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">26±3</td><td data-label="Peel Strength (N/25mm)">5.5±2.75</td><td data-label="Remarks">Laser-marked blue tape, unique QR code</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -822,6 +1311,22 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-inkjet-tape.png" alt="Inkjet-Printed Tape" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(N/25mm)</th><th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">LA20D-500CL(Inkjet-Printing)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">30±2</td><td data-label="Peel Strength (N/25mm)">≥5</td><td data-label="Remarks">Inkjet-printed tape, unique QR code</td></tr>
+<tr><td data-label="Model">LA50D-500CL(Inkjet-Printing)</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">60±3</td><td data-label="Peel Strength (N/25mm)">≥4</td><td data-label="Remarks">Inkjet-Printing Tape</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -840,6 +1345,23 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-heat-shrink.png" alt="Heat Shrink Tubing" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Flat Width<br/>(mm)</th><th>Transverse Shrinkage</th><th>Longitudinal Shrinkage</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">TTG-001</td><td data-label="Substrate">PET</td><td data-label="Flat Width (mm)">74.8±0.3</td><td data-label="Transverse Shrinkage">50±5%</td><td data-label="Longitudinal Shrinkage">10±3%</td><td data-label="Remarks">Eco-friendly and degradable, EU environmental standards, high impact strength and toughness</td><td data-label="Recommended Application">Cylindrical battery housing surface protection and information identification</td></tr>
+<tr><td data-label="Model">TTD-001</td><td data-label="Substrate">PET</td><td data-label="Flat Width (mm)">74.8±0.3</td><td data-label="Transverse Shrinkage">50±5%</td><td data-label="Longitudinal Shrinkage">10±3%</td><td data-label="Remarks">Eco-friendly and degradable, EU environmental standards, high impact strength and toughness</td><td data-label="Recommended Application">Cylindrical battery housing surface protection and information identification</td></tr>
+<tr><td data-label="Model">TVD-001</td><td data-label="Substrate">PET</td><td data-label="Flat Width (mm)">260±0.5</td><td data-label="Transverse Shrinkage">45±5%</td><td data-label="Longitudinal Shrinkage">15±5%</td><td data-label="Remarks">Eco-friendly and degradable, EU environmental standards, high impact strength and toughness</td><td data-label="Recommended Application">Cylindrical battery housing surface protection and information identification</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -858,6 +1380,22 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
       </div>
       <div class="split-right"><div class="product-stage"><img src="assets/prod-battery-tape.png" alt="Power Battery Tape" class="reveal"></div></div>
     </div>
+
+                <div class="prod-spec-table reveal">
+          <h4>Specifications</h4>
+          <table>
+<thead>
+<tr>
+<th>Model</th><th>Substrate</th><th>Adhesive</th><th>Total Thickness<br/>(μm)</th><th>Peel Strength<br/>(N/25mm)</th><th>Remarks</th><th>Recommended Application</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Model">TA75D25-1800Z</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">100±10</td><td data-label="Peel Strength (N/25mm)">≥15</td><td data-label="Remarks">Composite structure, high adhesion, excellent anti-lifting performance</td><td data-label="Recommended Application">Power battery module housing protection, insulation, puncture and abrasion resistance</td></tr>
+<tr><td data-label="Model">TA75D75Z-1800Z</td><td data-label="Substrate">PET</td><td data-label="Adhesive">Acrylic</td><td data-label="Total Thickness (μm)">100±10</td><td data-label="Peel Strength (N/25mm)">≥15</td><td data-label="Remarks">Composite structure, high adhesion, excellent anti-lifting performance</td><td data-label="Recommended Application">Power battery module housing protection, insulation, puncture and abrasion resistance</td></tr>
+</tbody>
+</table>
+        </div>
+
   </div>
 </section>
 
@@ -868,27 +1406,13 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
   <div class="bg-grid"></div>
   <div class="slide-content">
     <div class="logo-badge reveal" style="padding:clamp(10px,1.5vh,18px) clamp(20px,2vw,32px);"><img src="assets/cover-logo.png" alt="DONLEE" class="cover-logo" style="height:clamp(40px,6vh,64px);"></div>
-    <h1 class="reveal">Contact Us</h1>
+    <h1 class="reveal">Get In Touch</h1>
     <p class="reveal" style="font-size:clamp(1rem,1.8vw,1.4rem);">Guangdong Donlee New Materials Technology Incorporated Company</p>
 
-    <!-- Map + Info Grid -->
+    <!-- Contact Info Card (centered) -->
     <div class="contact-grid reveal">
-      <!-- Map Card -->
-      <div class="contact-card map-card">
-        <h3>Our Location</h3>
-        <iframe class="contact-map-iframe"
-          src="assets/map.html"
-          allowfullscreen loading="lazy"
-          title="DONLEE Location Map">
-        </iframe>
-        <p style="padding:clamp(10px,1.5vh,16px) clamp(16px,2vw,28px); font-size:clamp(0.75rem,0.9vw,0.85rem); color:var(--text-dim);">
-          No.24 Shunchuang Road, Xingtan Town, Shunde District, Foshan City, Guangdong Province, China 528325
-        </p>
-      </div>
-
-      <!-- Contact Info Card -->
       <div class="contact-card">
-        <h3>Get in Touch</h3>
+        <h3>Contact</h3>
         <div class="contact-info-grid">
           <div class="contact-info-row">
             <span class="ci-icon">&#9993;</span>
@@ -904,7 +1428,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
           </div>
           <div class="contact-info-row" style="margin-top:clamp(8px,1vh,12px); padding-top:clamp(8px,1vh,12px); border-top:1px solid var(--border-subtle);">
             <span class="ci-icon">&#128205;</span>
-            <span>No.24 Shunchuang Road, Xingtan Town, Shunde District, Foshan City, Guangdong Province, China 528325</span>
+            <span>No. 24 Shunming Road, Xingtan Town, Shunde District, Foshan City, Guangdong Province, China 528325</span>
           </div>
         </div>
       </div>
@@ -922,44 +1446,8 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
 </div><!-- /slides -->
 
 <script>
-// === Scroll-based slide tracking and nav dots ===
-(function() {
   const container = document.getElementById('slidesContainer');
-  const navDots = document.getElementById('navDots');
   const slides = container.querySelectorAll('.slide');
-  const total = slides.length;
-
-  // Create nav dots
-  for (let i = 0; i < total; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'nav-dot';
-    dot.title = 'Slide ' + (i + 1);
-    dot.addEventListener('click', () => {
-      slides[i].scrollIntoView({ behavior: 'smooth' });
-    });
-    navDots.appendChild(dot);
-  }
-
-  const dots = navDots.querySelectorAll('.nav-dot');
-
-  // Track active slide
-  function updateActive() {
-    const containerRect = container.getBoundingClientRect();
-    const midpoint = containerRect.top + containerRect.height * 0.4;
-    let activeIndex = 0;
-
-    slides.forEach((slide, i) => {
-      const rect = slide.getBoundingClientRect();
-      if (rect.top <= midpoint) activeIndex = i;
-    });
-
-    dots.forEach((d, i) => {
-      d.classList.toggle('active', i === activeIndex);
-    });
-  }
-
-  container.addEventListener('scroll', updateActive, { passive: true });
-  updateActive();
 
   // Reveal on scroll into view
   const observer = new IntersectionObserver((entries) => {
@@ -1002,77 +1490,7 @@ p { font-size: clamp(0.85rem, 1.4vw, 1rem); color: var(--text-muted); line-heigh
     if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
   });
 
-  // ================================================================
-  // WHEEL / TOUCHPAD CONTROL — 每次只滚一页，防止惯性连跳
-  // ================================================================
-  let currentSlideIndex = 0;
-  let isScrolling = false;
-  const COOLDOWN = 700; // ms，两次翻页的最短间隔
-
-  function getActiveIndex() {
-    const containerRect = container.getBoundingClientRect();
-    const midpoint = containerRect.top + containerRect.height * 0.4;
-    let idx = 0;
-    slides.forEach((slide, i) => {
-      const rect = slide.getBoundingClientRect();
-      if (rect.top <= midpoint) idx = i;
-    });
-    return idx;
-  }
-
-  function goToSlide(index) {
-    const target = Math.max(0, Math.min(index, total - 1));
-    slides[target].scrollIntoView({ behavior: 'smooth' });
-    currentSlideIndex = target;
-  }
-
-  // 累积 deltaY，避免把触控板的多次小事件当多次翻页
-  let wheelAccum = 0;
-  const WHEEL_THRESHOLD = 60; // 累积超过此值才触发翻页
-
-  container.addEventListener('wheel', function(e) {
-    // 如果滚动发生在相册缩略图横向滚动区，放行
-    if (e.target.closest('.gallery-thumbs')) return;
-
-    e.preventDefault();
-
-    if (isScrolling) return;
-
-    wheelAccum += e.deltaY;
-
-    if (Math.abs(wheelAccum) < WHEEL_THRESHOLD) return;
-
-    const direction = wheelAccum > 0 ? 1 : -1;
-    wheelAccum = 0;
-    isScrolling = true;
-
-    currentSlideIndex = getActiveIndex();
-    goToSlide(currentSlideIndex + direction);
-
-    setTimeout(() => {
-      isScrolling = false;
-    }, COOLDOWN);
-  }, { passive: false });
-
-  // 触屏支持：防止手指快速连刷
-  let touchStartY = 0;
-  let touchLocked = false;
-
-  container.addEventListener('touchstart', function(e) {
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  container.addEventListener('touchend', function(e) {
-    if (touchLocked) return;
-    const diff = touchStartY - e.changedTouches[0].clientY;
-    if (Math.abs(diff) < 40) return; // 短划忽略
-    touchLocked = true;
-    currentSlideIndex = getActiveIndex();
-    goToSlide(currentSlideIndex + (diff > 0 ? 1 : -1));
-    setTimeout(() => { touchLocked = false; }, COOLDOWN);
-  }, { passive: true });
-
-})();
+  // 普通滚动 — 浏览器原生控制
 </script>
 
 </body>
